@@ -1,0 +1,1317 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.85in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,xurl}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\fi
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Strong Converse and Non-Stabilizer Separations on the Seven-Site Crossed Bell Graph},
+  pdfauthor={Jing Qian}
+}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{example}[lemma]{Example}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\SWAP}{\mathrm{SWAP}}
+\newcommand{\iu}{\mathrm{i}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\LOCC}{\mathrm{LOCC}}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\GHZ}{\mathrm{GHZ}}
+\newcommand{\CKA}{\mathrm{CKA}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.4em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\widowpenalty=6000
+\clubpenalty=6000
+\setcounter{topnumber}{2}
+\renewcommand{\topfraction}{.85}
+\renewcommand{\textfraction}{.12}
+\setlength{\bibsep}{2pt plus 0.5pt}
+\raggedbottom
+
+\title{\LARGE Strong Converse and Non-Stabilizer Separations\\
+on the Seven-Site Crossed Bell Graph}
+\author{Jing Qian\thanks{\raggedright ORCID: \texttt{0009-0009-2961-3648}. 2020 Mathematics Subject Classification: Primary 81P45, 94A40; Secondary 81P94, 05C50, 15A60. Code and exact symbolic verification script: \url{https://github.com/Civitasmass/nilsson-7site-bell} (tag \texttt{v1.0}).}\\
+\normalsize Independent Researcher}
+\date{December 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer in the negative the seven-site Bell-pair open problem of Nilsson (\mbox{\nolinkurl{certxiv:2612.00075v3}}, Section~8): on the seven-site crossed Bell graph $G_7(b,w)$ with outer multiplicities $2b$, three inner helper multiplicities $b$, and fourth inner multiplicity $w=2b$, unrestricted $\LOCC$---and all trace-nonincreasing separable operations ($\SEP$)---cannot approach the terminal-partition bound $\tau=4$ bits per copy. More generally, for integers $h\ge 1$ and $1\le m\le h^3$ with outer dimension $D=h^2$ and deficit $\Delta=\log_2(h^3/m)\ge 0$, every trace-nonincreasing separable map producing $|\GHZ_K\rangle$ with probability $p>0$ and conditional squared fidelity $F$ satisfies
+\[
+  p^{1/4} F \le \frac{h^4}{K}\,2^{-\Delta/24}.
+\]
+At $w=2b$ this yields the strong converse separation $23/6\le C_{\CKA}=C_{\GHZ}^{\LOCC}\le C_{\GHZ}^{\SEP}\le 95/24 < 4=\tau$. The same ceiling holds for variable edge dimensions following Nilsson's weight pattern ($2bn+o(n)$ outer, $bn+o(n)$ on $rs,rq,sp$, $wn+o(n)$ on $pq$) and finite exactly returned pure catalysts (via a fixed-length consumed-auxiliary bound $p^{1/4}F\le L_{\mathrm{cat}}\,h^4 2^{-\Delta/24}/K$), with finite-block bound $F_{\SEP}^*(16)\le 2^{-1/12}$ at $b=1,w=2$. Coherent dilation, seven-site Gaussian erasure, random binning, and mirror symmetrization further yield, for finite-alphabet public-transcript product effects, $\sum_t(\sum_j\sqrt{p_{t,j}})^2\le 2^{4b-\Delta/24}$, $R_{\mathrm{obs}}\le 4b-\Delta/24$ (for deterministic protocols), and the one-shot conference key strong converse $K(1-\epsilon)^2\le 2^{4b-\Delta/24}$.
+
+We also determine exact capacities in two restricted models---$11/3$ for a two-cut-rank isometric relaxation and $15/4$ for public $\LOCC$ with port-factorizing effects at $B,C$ (matching Nilsson's private-bit capacity at $w\in\{b,2b\}$, differing elsewhere on $b\le w\le 3b$, and forcing $\EE\log(m_Bm_C)\ge b/3-o(b)$ near rate~$4$)---and prove two methodological obstructions: there exist hard embeddings where scalar spectral filters of $T=(K/D)\rho_W^\Gamma$ incur $\Omega(b^{-7})$ split-norm error even under tensor-power regularization, and separate marginal fidelities on a common physical tensor can stay at least $1/768$ at zero overlap. Finally, explicit algebraic constructions beat the adaptive stabilizer ceiling $1/2$ deterministically (interactive Bell triangle $F=\frac{3\sqrt{3}}{2}-2>0.598076$ already at $w=1$; zero-terminal-communication four-cycle $F>0.57198$ at $b=1,w=2$) and beat stabilizer heralded yields ($K=12$ at $b=1, p=1/3$; exact heralded optimum $27$ bits at $b=7, p=1/4$; heralded rate~$4$ via Strassen--Behrend sets). Determining the exact capacity inside $[23/6,95/24]$ remains open.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction, main results, and relation to prior work}\label{sec:intro}
+% ============================================================================
+
+A central question in quantum network information theory is when the terminal-partition cut bound governs the asymptotic capacity of Greenberger--Horne--Zeilinger ($\GHZ$) state distillation and conference key agreement ($\CKA$) over ideal bipartite entanglement networks with trusted helpers. On a finite multigraph $G=(V,E)$ with terminal subset $T\subseteq V$ ($|T|\ge 2$) and nonnegative edge weights $w_e$, each edge $e=\{u,v\}$ supplies maximally entangled pair links whose dimension scales as $\log_2 D_e(n)=n w_e+o(n)$. For every partition $\pi$ of $V$ into $|\pi|\ge 2$ blocks all meeting $T$, the terminal-partition strength
+\[
+  \tau(w) := \min_{\pi}\frac{w(\delta\pi)}{|\pi|-1}
+\]
+provides a universal strong-converse upper bound on both the deterministic $\GHZ$ capacity $C_{\GHZ}^{\LOCC}$ and the public-discussion $\CKA$ capacity $C_{\CKA}$ under local operations and classical communication ($\LOCC$)~\cite[Proposition~2]{Nilsson2026} (see also the related all-terminal and network bounds of~\cite{IshiharaRogaTakeoka2026,NeumannEtAl2026,ShekharElkouss2026}).
+
+When all vertices are recipients ($T=V$), this bound is always tight: Vrana and Christandl~\cite{VranaChristandl2017} identified the stochastic $\LOCC$ (SLOCC) rate as the minimum bipartite cut, Sun~\cite{Sun2026} established that the all-user deterministic $\GHZ$ and $\CKA$ capacities equal the partition strength $\sigma=\tau$ even at zero error, Shekhar and Elkouss~\cite{ShekharElkouss2026} proved the matching finite-block strong-converse exponent, and Pei~\cite{Pei2026} proved the separable fidelity ceiling $\min\{1,2^{3n/2-m}\}$ on $n$ copies of the Bell triangle, matching the asymptotic rate $3/2$ and exact even-copy fidelity (see also~\cite{VranaChristandl2019,BugarVrana2025,SalekWinter2025,Su2026,Liu2026}). When separated helpers ($V\setminus T$) are present, the picture changes subtly. For at most two helpers, Nilsson~\cite{Nilsson2026TwoHelpers} combined an integer tree-packing theorem~\cite{Nilsson2026Packing} with tree distribution to prove that $C_{\CKA}=C_{\GHZ}^{\LOCC}=\tau$ holds universally on all Bell-pair multigraphs (also analyzing linear network coding with three helpers), and for two terminals Yan and Gan~\cite{YanGan2026} determined the exact success and failure exponents with separated helpers. Classically, Pathegama and Bhattacharya~\cite{PathegamaBhattacharya2026} characterized when the Csisz\'ar--Narayan partition bound~\cite{CsiszarNarayan2004,NitinawaratNarayan2010} is tight for all discrete memoryless multiple sources, showing tightness precisely when $|T|=2$ (with arbitrarily many helpers) or $|V\setminus T|\le 2$.
+
+In~\cite{Nilsson2026}, Nilsson resolved the maximum advantage of joint quantum processing over private bits for three terminals, proving the sharp ratio limit $12/11$ (\cite[Theorem~9]{Nilsson2026}) and showing that on every pure-state network with trusted helpers the unrestricted $\CKA$ and $\GHZ$ capacities coincide (\cite[Theorem~6]{Nilsson2026}). Moreover, Nilsson classified all Bell-pair networks on at most six sites, proving that $C_{\CKA}=C_{\GHZ}^{\LOCC}=\tau$ holds on every graph with $|V|\le 6$ (\cite[Theorem~19]{Nilsson2026}). To test whether $\tau$ continues to govern seven sites, Nilsson introduced the \emph{seven-site crossed Bell graph} $G_7(b,w)$ obtained from the tight six-site graph (three terminals $A,B,C$ and three helpers $r,s,H_0$) by splitting the third helper $H_0$ into two helpers $q,p$ connected by an internal edge $pq$ of multiplicity $w$, while keeping outer multiplicities $2b$ on the six edges $Ar,As,Bs,Bq,Cp,Cr$ and inner multiplicities $b$ on $rs,rq,sp$ (so that $rq$ and $ps$ cross inside the four-cycle $r\text{--}s\text{--}p\text{--}q\text{--}r$).
+
+For this network, Nilsson proved~\cite[Theorems~14, 17, 18]{Nilsson2026}:
+\begin{enumerate}
+  \item The terminal-partition bound is $\tau=\min\{4b,\,3b+w/2\}$, the private-bit (and separate-link) capacity is $C_{\mathrm{bit}}=\min\{15b/4,\,3b+w/2\}$, and the adaptive stabilizer whole-bit yield is $\kappa=\lfloor\min\{4b,\,3b+w/2,\,(21b+w)/6\}\rfloor$ (\cite[Theorem~17]{Nilsson2026}). At $w=2b$, the stabilizer rate is $23/6$ bits per copy, and adaptive stabilizer squared fidelity decays as $2^{\kappa-k}$ above $\kappa$ (\cite[Theorem~14]{Nilsson2026}), yielding at most $1/2$ at $k=\kappa+1$.
+  \item Exact $4b$-bit delivery (even heralded with arbitrary positive probability) is possible if and only if $w\ge 3b$ (\cite[Theorem~17]{Nilsson2026}).
+  \item Using a degree-$\lfloor\Delta/6\rfloor$ trigonometric polynomial filter on the marginal operator $T=(K/D)\rho_W^\Gamma$, every public $\LOCC$ protocol at deficit $\Delta=3b-w\ge 0$ and target size $K=2^\ell\le M$ satisfies $F,(\pi/4)^4(1-\epsilon)^2\le(\sqrt{3}+2)^2(M/K)/\sqrt{2\lfloor\Delta/6\rfloor+1}$ (\cite[Theorem~18]{Nilsson2026}), which forces at least $\tfrac{1}{2}\log_2 b - O(1)$ bits of loss at $w=2b$ for fidelity bounded away from zero, while becoming nontrivial for full-size fidelity only for $\Delta\ge 582$.
+\end{enumerate}
+Nilsson explicitly left open~\cite[Section~8 and Section~9, p.~29]{Nilsson2026} whether unrestricted $\LOCC$ on $G_7(b,2b)$ can nevertheless approach rate $4$ bits per copy with vanishing error (for instance with a sublinear $\omega(\log b)$ bit loss); we additionally investigate whether non-stabilizer operations outperform the adaptive stabilizer ceiling at finite block length.
+
+This paper answers Nilsson's asymptotic rate question in the negative with an exponential strong converse, establishes explicit finite-block non-stabilizer separations, and maps out the surrounding restricted capacities and methodological barriers.
+
+\subsection{Network definition, notation, and conventions}\label{sec:notation}
+
+Throughout, all logarithms $\log$ are base two unless written $\ln$. For positive integers $h\ge 1$ and $1\le m\le h^3$, define the \emph{seven-site crossed Bell graph} $\cG_7(h,m)$ on vertex set $V=\{A,B,C,r,s,q,p\}$, with terminal set $T=\{A,B,C\}$ and trusted helper set $H=\{r,s,q,p\}$, as the product of ten independent maximally entangled pure states:
+\begin{itemize}
+  \item six outer Bell pairs $Ar,As,Bs,Bq,Cp,Cr$, each of dimension $D:=h^2$, so each terminal holds a local Hilbert space of dimension $M:=D^2=h^4$;
+  \item three inner helper Bell pairs $rs,rq,sp$, each of dimension $h$;
+  \item one fourth inner helper Bell pair $pq$ of dimension $m$.
+\end{itemize}
+Define the \emph{inner bandwidth deficit} $\Delta:=\log(h^3/m)\ge 0$. The binary specialization of~\cite[Section~8]{Nilsson2026} is denoted $G_7(b,w):=\cG_7(2^b,2^w)$ for integers $b\ge 1$ and $0\le w\le 3b$, where $h=2^b$, $D=2^{2b}$, $M=2^{4b}$, $m=2^w$, and $\Delta=3b-w$. A normalized maximally entangled pair of dimension $n$ is $|\Phi^+_n\rangle=n^{-1/2}\sum_{j=0}^{n-1}|j,j\rangle$, and the $K$-level three-terminal $\GHZ$ target is $|\GHZ_K\rangle=K^{-1/2}\sum_{i=0}^{K-1}|i,i,i\rangle_{ABC}$.
+
+We label the six terminal ports in the order $X=A_r$, $Y=A_s$, $U=B_q$, $E=B_s$, $F=C_r$, $V=C_p$, so that terminals $A,B,C$ hold port pairs $XY,UE,FV$, respectively, while helpers $r,s,q,p$ hold the matching outer halves $(X',F')$, $(Y',E')$, $U'$, $V'$ together with the inner indices $\ell\in[h]$ on $rs$, $g\in[h]$ on $rq$, $t\in[h]$ on $sp$, and $\omega\in[m]$ on $pq$ (writing $[n]:=\{0,\dots,n-1\}$). We set $W:=UV$, $P:=UF$, $Q:=EV$, $L:=XUF=XP$, and $L^c:=YEV=YQ$, and write $\chi:=hm$ (so $\chi=2^{b+w}$ for $G_7(b,w)$). As a minor notational convention, $F$ denotes the port $C_r$ inside subsystem lists ($XF,FV,UF,XUF$) and denotes conditional squared overlap fidelity $F=\langle\GHZ_K|\sigma|\GHZ_K\rangle$ in scalar expressions; context always distinguishes the two unambiguously.
+
+Euclidean and Hilbert--Schmidt norms are written $\|\cdot\|_2$, trace norms $\|\cdot\|_1$, and operator norms $\|\cdot\|_\infty$. All Hilbert-space inner products $\langle u,v\rangle$ are conjugate-linear in the first argument and linear in the second. A \emph{trace-nonincreasing separable map} ($\SEP$) on the seven sites is a completely positive trace-nonincreasing map $\cE$ admitting a Kraus decomposition $\cE(\rho)=\sum_z K_z\rho K_z^*$ with $\sum_z K_z^*K_z\le I$ where each $K_z=\bigotimes_{v\in V} K_{z,v}$ factors across the seven sites (every finite-round public $\LOCC$ instrument, as well as every limit in the closure of $\LOCC$, belongs to $\SEP$). When $\cE$ outputs an unnormalized state $\tilde{\sigma}=\cE(\Psi_{\mathrm{in}})$ on the three terminals with $p:=\tr(\tilde{\sigma})>0$, its conditional squared fidelity to $|\GHZ_K\rangle$ is $F:=p^{-1}\langle\GHZ_K|\tilde{\sigma}|\GHZ_K\rangle$ (so $pF=\langle\GHZ_K|\tilde{\sigma}|\GHZ_K\rangle$). Asymptotic capacities $C_{\GHZ}^{\LOCC}$, $C_{\GHZ}^{\SEP}$, and $C_{\CKA}$ on $G_7(b,2b)$ are expressed in bits per copy of the unit graph $G_7(1,2)$, i.e., dividing $\log K_n$ by $b_n$ as $b_n\to\infty$ with $p_n\to 1$ and $F_n\to 1$ (or total variation key error $\epsilon_n\to 0$).
+
+\subsection{Main results}\label{sec:main-results}
+
+Table~\ref{tab:summary} summarizes the main capacity regimes and finite-block bounds established in this paper on $G_7(b,2b)$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Summary of asymptotic capacities (bits per copy of $G_7(1,2)$) and finite-block separations on the seven-site crossed Bell graph $G_7(b,w)$ at $w=2b$ (unless $w$ is specified).}
+\label{tab:summary}
+\small
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.30in} >{\raggedright\arraybackslash}p{1.85in} >{\raggedright\arraybackslash}p{1.55in} @{}}
+\toprule
+Model / Regime & Result & Reference \\
+\midrule
+Terminal-partition ceiling $\tau$ & $4$ & Nilsson~\cite[Thm.~17]{Nilsson2026} \\
+Unrestricted $\SEP$, $\LOCC$, and $\CKA$ & $23/6 \le C \le 95/24 < 4$ & Theorems~\ref{thm:main-converse}, \ref{thm:decoding} \\
+Exact pure-catalytic $\SEP$ / $\LOCC$ & $23/6 \le C_{\mathrm{cat}} \le 95/24$ & Theorem~\ref{thm:main-converse}(c) \\
+Adaptive stabilizer operations & Exact rate $23/6$ & Nilsson~\cite[Thm.~17]{Nilsson2026} \\
+Public $\LOCC$, port-factorizing $E_B,E_C$ & Exact rate $15/4$ & Theorem~\ref{thm:restricted}(b) \\
+Private bits / link-separable $\LOCC$ & Exact rate $15/4$ & Nilsson~\cite[Thms.~3, 17]{Nilsson2026} \\
+Two-cut isometric relaxation & Exact rate $11/3$ & Theorem~\ref{thm:restricted}(a) \\
+Deterministic $\LOCC$/$\SEP$, $b=1,w=2$ & $0.598076 < F^*(16) \le 2^{-1/12}$ & Theorems~\ref{thm:main-converse}(d), \ref{thm:finite} \\
+Deterministic $\LOCC$, $(1,1)$, $(2,4)$, $(7,13)$ & $F \ge \frac{3\sqrt{3}}{2}-2 > 0.598076$ & Theorem~\ref{thm:finite}(b) \\
+Deterministic 0-interaction 4-cycle $(1,2)$ & $F > 0.57198$ & Theorem~\ref{thm:finite}(b) \\
+Exact heralded $\LOCC$, $b=1,w=2$ & $K=12$ ($p=1/3$, $F=1$) & Theorem~\ref{thm:finite}(c) \\
+Exact heralded $\LOCC$, $b=7,w\in\{13,14\}$ & Exact optimum $27$ bits ($p=1/4$) & Theorem~\ref{thm:finite}(d) \\
+Exact heralded $\LOCC$, $b\to\infty$ & Rate $4$ ($p_b=2^{-2b-O(\sqrt{b})}$) & Theorem~\ref{thm:finite}(e) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our flagship result proves a general one-shot strong converse on $\cG_7(h,m)$ yielding a strict linear gap below the terminal-partition bound $\tau$ for all trace-nonincreasing separable maps on $G_7(b,w)$ throughout $\frac{21}{11}b<w<3b$, together with variable-weight stability, exact pure-catalyst invariance, and a nontrivial $b=1$ finite-block bound.
+
+\begin{theorem}[Main strong converse, variable weights, catalysis, and $b=1$ bound]\label{thm:main-converse}
+Let $h\ge 1$ and $1\le m\le h^3$ be positive integers, set $D=h^2$, $M=h^4$, and $\Delta=\log(h^3/m)\ge 0$, and let $K\ge 1$ be any integer.
+\begin{enumerate}
+  \item[(a)] \textbf{One-shot strong converse.} Every trace-nonincreasing separable map $\cE$ on $\cG_7(h,m)$ producing $|\GHZ_K\rangle$ with success probability $p>0$ and conditional squared fidelity $F$ satisfies
+  \begin{equation}\label{eq:thm1-main}
+    p^{1/4} F \;\le\; \frac{h^4}{K}\left(\frac{m}{h^3}\right)^{1/24}
+    \;=\; \frac{h^4}{K}\,2^{-\Delta/24}.
+  \end{equation}
+  In particular, for $G_7(b,w)$ with $0\le w\le 3b$, the asymptotic capacities measured in bits per copy of $G_7(b,w)$ satisfy
+  \begin{align*}
+    C_{\CKA}\bigl(G_7(b,w)\bigr)
+    &= C_{\GHZ}^{\LOCC}\bigl(G_7(b,w)\bigr)
+    \le C_{\GHZ}^{\SEP}\bigl(G_7(b,w)\bigr) \\
+    &\le \min\!\left\{4b-\frac{3b-w}{24},\; 3b+\frac{w}{2}\right\},
+  \end{align*}
+  which strictly beats the partition ceiling $\tau=\min\{4b,3b+w/2\}$ throughout $\frac{21}{11}b<w<3b$. At $w=2b$, normalizing per copy of the unit graph $G_7(1,2)$ (dividing by $b$) yields
+  \[
+    \frac{23}{6} \;\le\; C_{\CKA} \;=\; C_{\GHZ}^{\LOCC} \;\le\; C_{\GHZ}^{\SEP} \;\le\; 4 - \frac{1}{24} \;=\; \frac{95}{24} \;<\; 4 \;=\; \tau,
+  \]
+  and forces any heralded exact rate-$4$ protocol ($F=1$, $\log K_b=4b-o(b)$) to have success probability exponent $E_p=\liminf_b (-b^{-1}\log p_b)\ge 1/6$.
+  \item[(b)] \textbf{Variable weight sequences.} Let $\cG_7(\vec{D}(n))$ be any sequence of seven-site crossed Bell graphs with positive integer edge dimensions obeying $\log D_e(n)=2bn+o(n)$ on the six outer edges, $\log D_e(n)=bn+o(n)$ on $rs,rq,sp$, and $\log D_{pq}(n)=wn+o(n)$ with $0\le w\le 3b$, and set $\Delta:=3b-w\ge 0$. Every sequence of trace-nonincreasing separable maps on $\cG_7(\vec{D}(n))$ with $p_n>0$ satisfies $p_n^{1/4}F_n\le 2^{n(4b-\Delta/24)+o(n)}/K_n$.
+  \item[(c)] \textbf{Consumed auxiliaries and exact pure catalysis.} If a trace-nonincreasing separable map on $\cG_7(h,m)$ additionally consumes an arbitrary (possibly jointly entangled or mixed) seven-party auxiliary state $\tau_{\mathrm{aux}}$ supported on local registers of total product dimension $L_{\mathrm{cat}}=\prod_{v\in V}L_v$, then
+  \begin{equation}\label{eq:thm1-cat}
+    p^{1/4} F \;\le\; L_{\mathrm{cat}}\,\frac{h^4}{K}\,2^{-\Delta/24}.
+  \end{equation}
+  Consequently, arbitrary $o(n)$-bit consumable supplies (retaining the factor $L_{\mathrm{cat}}=2^{o(n)}$ at finite block length) leave the asymptotic capacity ceiling $95/24$ invariant, while arbitrary finite \emph{exact} pure catalysts $|\tau\rangle$ returned unchanged on success leave the one-shot inequality~\eqref{eq:thm1-main} itself invariant at fixed block length (approximate or correlated catalysis is not covered).
+  \item[(d)] \textbf{Finite-block bound for $0<\Delta\le 6$.} Writing $r=2^{-\Delta/2}$, $\xi=M/K$ ($K\le M$), $t=\lfloor\Delta/6\rfloor$, and
+  \[
+    U := \min\!\left\{\frac{2}{2t+1},\; \begin{cases} r^{1/3}, & r\ge 1/8,\\ (1+4r)/3, & r<1/8, \end{cases}\right\},
+  \]
+  every trace-nonincreasing separable map on $\cG_7(h,m)$ satisfies $p^{1/4}F\le \xi\sqrt{U}$. In particular, for $0<\Delta\le 6$ and $K=M$, deterministic ($p=1$) squared fidelity is at most $2^{-\Delta/12}$, giving $F_{\SEP}^*(16)\le 2^{-1/12}=0.94387\ldots$ on $G_7(1,2)$.
+\end{enumerate}
+\end{theorem}
+
+Building on the comparison-input and Kraus-normalization device introduced in~\cite[Theorem~18 and Section~8.5]{Nilsson2026}, the key technical mechanism behind~\eqref{eq:thm1-main} is an \emph{averaged} isometric overlap bound (Lemma~\ref{lem:avg-iso}) evaluated across three comparison inputs $\rho^{(2)},\rho^{(3)},\rho^{(4)}$ in which different subsets of the inner four-cycle Bell pairs are restored while the six outer Bell pairs are replaced by maximally mixed halves. Crucially, leaving the $qr$ and $ps$ wires open allows two successive singular-value cuts on distinct reshapes of the helper tensors, while keeping helper $S$ uncut (cutting only $R$ at $L=2^{\Delta/12}$) and bounding $\sum_i\|Z_i\cS^*\|_2^2$ directly through the third comparison input $\rho^{(4)}$ eliminates a homogeneity slack present in a symmetric two-sided cut (which gives $111/28$; see Remark~\ref{rem:optimality}). Hadamard three-lines interpolation on $0\le\RePart\zeta\le 4/3$ then absorbs arbitrary terminal filters without terminal Schmidt truncation, and parallel tensor powers eliminate the multiplicative constant $\sqrt{6}$.
+
+Our second main theorem upgrades~\eqref{eq:thm1-main} to arbitrary public-transcript product effects, yielding both a direct strong converse for observed mutual information (bypassing operator-Schmidt-rank penalties) and a direct one-shot strong converse for conference key agreement.
+
+\begin{theorem}[Arbitrary-public-effect decoding and direct CKA strong converse]\label{thm:decoding}
+On $G_7(b,w)$ with $0\le w\le 3b$, put $c_b:=4b-\Delta/24$. Consider any finite-alphabet protocol whose public transcript $T$ and terminal outputs $J,\widehat{J}_B,\widehat{J}_C$ correspond to product positive effects $E^{(A)}_{t,j}\otimes E^{(B)}_{t,\hat{j}_B}\otimes E^{(C)}_{t,\hat{j}_C}\otimes E^{(r)}_t\otimes E^{(s)}_t\otimes E^{(q)}_t\otimes E^{(p)}_t$ summing to at most the identity (which includes all public $\LOCC$ protocols, even with arbitrary helper refinements absorbed into $T$).
+\begin{enumerate}
+  \item[(a)] \textbf{Agreement score.} Writing $p_{t,j}$ for the joint probability of transcript $t$ and unanimous terminal outputs $(j,j,j)$,
+  \begin{equation}\label{eq:thm2-agree}
+    \sum_t\left(\sum_j \sqrt{p_{t,j}}\right)^2 \;\le\; 2^{c_b}.
+  \end{equation}
+  \item[(b)] \textbf{Observed mutual information.} For deterministic (probability-one) finite-alphabet protocols whose effects sum to the identity on the input (no conditioning on success),
+  \begin{equation}\label{eq:thm2-robs}
+    R_{\mathrm{obs}}
+    := \frac{1}{2}\bigl[I(J:\widehat{J}_B\mid T) + I(J:\widehat{J}_C\mid T)\bigr]
+    \;\le\; c_b.
+  \end{equation}
+  \item[(c)] \textbf{One-shot CKA strong converse.} If a deterministic (probability-one) finite-alphabet key protocol with public-transcript product effects as above and alphabet size $K$ achieves total variation distance $\epsilon\in[0,1)$ from an ideal uniform unanimous key independent of $T$, then
+  \begin{equation}\label{eq:thm2-cka}
+    K(1-\epsilon)^2 \;\le\; 2^{c_b}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Third, we establish exact capacities for a two-cut relaxation and for a restricted public-effect class, and quantify the terminal-effect operator Schmidt rank required near rate~$4$.
+
+\begin{theorem}[Exact capacities of a two-cut relaxation and port-factorizing public protocols]\label{thm:restricted}
+Let $0\le w\le 3b$ on $G_7(b,w)$ with $d=2b$ and $\chi=2^{b+w}$.
+\begin{enumerate}
+  \item[(a)] \textbf{Isometric two-cut relaxation.} In the mathematical relaxation imposing only the two cut-rank bounds $\rank_W\phi\le D$ and $\rank_L\phi\le\chi$ on unit six-port states $\phi$ (without restricting $\phi$ to physical seven-site $\LOCC$ outputs), the exact asymptotic rate of locally isometrically embedded $\GHZ$ states achievable with vanishing error is $3 + w/(3b)$ bits per copy, equaling $11/3$ at $w=2b$.
+  \item[(b)] \textbf{Port-factorizing public effects at $B,C$.} For every public $\LOCC$ protocol on $G_7(b,w)$ with refined record $Z=(T,\text{helper outcomes})$ whose public-transcript effects $E_B,E_C$ admit square factors $G_B^*G_B=E_B$, $G_C^*G_C=E_C$ with port-product decomposition lengths $m_B(z),m_C(z)$ across $U|E$ and $F|V$ respectively,
+  \begin{equation}\label{eq:thm3-oprank}
+    4R_{\mathrm{obs}}(Z) + \EE_z e_{BC,z} + D_{\mathrm{rel}}(p\Vert u)
+    \;\le\; 6d + \log\chi + 3\EE_z\log\bigl(m_B(z)m_C(z)\bigr),
+  \end{equation}
+  where $R_{\mathrm{obs}}(Z):=\frac{1}{2}[I(J:\widehat{J}_B\mid Z)+I(J:\widehat{J}_C\mid Z)]$, $e_{BC,z}$ is the conditional mean $B|C$ entanglement, and $u_z$ is the $A$-maximally-mixed comparison record law. In particular, in the restricted protocol class where $E_B,E_C$ factor across their two ports ($m_B=m_C=1$, permitting arbitrary coherent private decoders at $B,C$, arbitrary entangled public effects at $A$, and arbitrary helper operations), the exact $\GHZ$ and $\CKA$ capacity for $b\le w\le 3b$ is $(13b+w)/(4b)$, equaling $15/4$ at $w=2b$. On $b\le w\le 3b$ this matches Nilsson's private-bit capacity $C_{\mathrm{bit}}/b=\min\{15/4,3+w/(2b)\}$ (\cite[Theorem~17]{Nilsson2026}) at both $w=b$ (value $7/2$) and $w=2b$ (value $15/4$), while being strictly smaller for $b<w<2b$ and strictly larger for $2b<w\le 3b$. Structurally,~\eqref{eq:thm3-oprank} also shows that any protocol approaching rate $4$ at $w=2b$ would have to satisfy $\EE_z\log(m_Bm_C)\ge b/3 - o(b)$ (a premise now ruled out asymptotically by Theorem~\ref{thm:main-converse}(a)).
+\end{enumerate}
+\end{theorem}
+
+Fourth, we prove two quantitative methodological no-go theorems showing precisely why two standard proof paradigms fail to separate $G_7(b,2b)$ from rate~$4$: scalar spectral splitting of the marginal operator $T=(K/D)\rho_W^\Gamma$ (extending~\cite[Theorem~18]{Nilsson2026}), and separate marginal-fidelity bounds on a common physical tensor.
+
+\begin{theorem}[Methodological obstructions]\label{thm:obstructions}
+Let $D=2^{2b}$, $M=D^2$, and $\chi=D^{3/2}$ (corresponding to $G_7(b,2b)$). For a vector $Z$, write $B_{I,r}(Z):=\bigl(\sum_{\ell=1}^r s_\ell(\cM_I(Z))^2\bigr)^{1/2}$ for the Euclidean norm of the top $r$ singular values across cut $I$.
+\begin{enumerate}
+  \item[(a)] \textbf{Scalar spectral filter no-go.} There is an absolute constant $c>0$ such that for all sufficiently large $b$ and every integer $D^{23/12}\le K\le M$, there exists a locally isometrically embedded $\GHZ_K$ state $\Gamma$ (using product vectors at all three terminals) such that for \emph{every} complex function $f$ on the spectrum of $T=(K/D)\rho_W^\Gamma$,
+  \begin{equation}\label{eq:thm4-spectral}
+    \cE(f) := B_{W,D}\bigl((I-f(T))\Gamma\bigr) + B_{L,\chi}\bigl(f(T)\Gamma\bigr) \;\ge\; c\,b^{-7}.
+  \end{equation}
+  The same lower bound $c\,b^{-7}$ persists after $\nu$-fold tensor-power regularization: for every $\nu\ge 1$ and every function $f_\nu$ on the joint spectrum of $T^{\otimes\nu}$, the $\nu$-th root of the corresponding split functional on $\Gamma^{\otimes\nu}$ is at least $c\,b^{-7}$.
+  \item[(b)] \textbf{Common-tensor marginal-fidelity obstruction.} For every $b\ge 3$ at $w=2b$, there exist a physical unit four-cycle tensor $\phi$ on $G_7(b,2b)$ and a locally isometrically embedded $\Gamma$ with $K=M$ such that $\langle\phi,\Gamma\rangle=0$, yet on all five cuts $Z\in\{XF,YE,UV,XUF,YEV\}$ the Uhlmann fidelity $F(\rho,\sigma)=(\tr\sqrt{\sqrt{\rho}\sigma\sqrt{\rho}})^2$ satisfies
+  \begin{equation}\label{eq:thm4-marginal}
+    F(\rho^\phi_Z,\rho^\Gamma_Z) \;\ge\; \frac{1}{768}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Finally, we establish that adaptive stabilizer operations are strictly suboptimal on $G_7(b,w)$ at finite block length in both the deterministic and heralded regimes, via completely explicit algebraic constructions.
+
+\begin{theorem}[Finite-length non-stabilizer separations]\label{thm:finite}
+On the seven-site crossed Bell graph $G_7(b,w)$:
+\begin{enumerate}
+  \item[(a)] \textbf{Exact full-size impossibility.} Whenever $\Delta=3b-w>0$, no six-port tensor obeying $\rank_W\le D$ and $\rank_L\le\chi$ admits an exact diagonal restriction to $\GHZ_{D^2}$ (shortening~\cite[Section~8.2]{Nilsson2026} to the two cuts $W$ and $L$ alone).
+  \item[(b)] \textbf{Deterministic non-stabilizer advantage over the stabilizer ceiling $1/2$.}
+  \begin{enumerate}
+    \item[(i)] A three-round interactive deterministic $\LOCC$ protocol on a single qubit Bell triangle $\langle 2,2,2\rangle=|\Phi^+_2\rangle_{AB}|\Phi^+_2\rangle_{AC}|\Phi^+_2\rangle_{BC}$ achieves exact squared fidelity
+    \[
+      F_{\mathrm{det}}\bigl(\langle 2,2,2\rangle \to |\GHZ_4\rangle\bigr) \;\ge\; \frac{3\sqrt{3}}{2}-2 \;=\; 0.598076\ldots \;>\; \frac{1}{2}.
+    \]
+    Consequently, deterministic $\LOCC$ beats the adaptive stabilizer maximum $1/2$ of~\cite[Theorem~14]{Nilsson2026} with $F\ge\frac{3\sqrt{3}}{2}-2$ on $G_7(1,1)$ ($K=16$; noting that $\tau=3.5<4$ at $(1,1)$, so $K=16$ exceeds the cut ceiling and this instance is a finite-block fidelity separation only), $G_7(1,2)$ ($K=16$), $G_7(2,4)$ ($K=256$), $G_7(7,13)$ ($K=2^{27}$), and $G_7(7,14)$ ($K=2^{27}$).
+    \item[(ii)] Even with \emph{zero} classical communication between terminals (purely one-way helper teleportation followed by local terminal unitaries), an explicit four-cycle construction with target bases and Hermitian certificate over $\QQ(\iu,\sqrt{2})$ (and algebraic optimal helper state $J$) achieves deterministic squared fidelity $F>0.57198>1/2$ at $(b,w,K)=(1,2,16)$.
+  \end{enumerate}
+  \item[(c)] \textbf{Exact heralded $K=12$ at $b=1,w=2$.} Using qubit tetrahedral spinors, an exact heralded $\LOCC$ protocol on $G_7(1,2)$ (leaving the $qr$ edge unused) prepares $|\GHZ_{12}\rangle$ with $F=1$ and success probability $p=1/3$, beating the stabilizer maximum $K=8$. Within the label-copying restriction class on $G_7(b,2b)$, exact heralded dimension obeys $K\le D^2-D$, making $K=12$ sharp at $b=1$. (Although $12=3D^2/4$ at $D=4$ numerically matches Strassen's and Kopparty--Moshkovitz--Zuiddam's border-subrank bound $\lceil 3D^2/4\rceil$ for the matrix-multiplication tensor $\langle D,D,D\rangle$~\cite{Strassen1987,KoppartyMoshkovitzZuiddam2023}, our tetrahedral protocol operates on the four-cycle $G_7(1,2)$ rather than $\langle 4,4,4\rangle$.)
+  \item[(d)] \textbf{Exact heralded whole-bit optimum at $b=7$.} On $G_7(7,13)$ and $G_7(7,14)$, an exact heralded $\LOCC$ protocol built from a $32$-triple induced matching on $\{0,\dots,7\}^3$ prepares $27$ exact $\GHZ$ bits with $F=1$ and success probability $p=1/4$, strictly beating the stabilizer ceiling $\kappa=26$ and matching the exact impossibility of $28$ bits from~(a). This extends Nilsson's $4b-1$ whole-bit range $1\le b\le 6$ (\cite[Theorem~17]{Nilsson2026}) to $b=7$ in the heralded regime (the deterministic $b=7$ exact yield remains open).
+  \item[(e)] \textbf{Exact heralded rate $4$.} For $w=2b$ and arbitrarily small positive success probability, exact heralded $\LOCC$ on $G_7(b,2b)$ achieves asymptotic rate $4$ bits per copy ($\log K_b=4b-O(\sqrt{b})$ with $p_b=2^{-2b-O(\sqrt{b})}$) via the Strassen--Behrend subrank bound~\cite{Strassen1987,Behrend1946} on the Bell triangle $\langle D,D,D\rangle$.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Why known entanglement monotones do not yield $<4$.}
+A natural question is whether existing multipartite entanglement monotones already separate $G_7(b,2b)$ from rate~$4$. By Theorem~\ref{thm:finite}(e), exact heralded $\LOCC$ achieves asymptotic rate~$4$ on $G_7(b,2b)$, so \emph{no} SLOCC (restriction) monotone---in particular, no point in Strassen's asymptotic spectrum of tensors such as the Christandl--Vrana--Zuiddam quantum functionals $F^\theta$~\cite{ChristandlVranaZuiddam2023}---can yield an upper bound below~$4$. Explicitly, multiplicativity gives $F^\theta(|\Phi^+_d\rangle_{ij})=d^{\theta_i+\theta_j}$ on each edge and $F^\theta(|\GHZ_K\rangle_T\otimes|0\rangle_H)=K^{\theta_T}$ on the target, yielding only the terminal-degree ceiling $\min_\theta\theta_T^{-1}\sum_{i\in V}\theta_i\deg_w(i)=4b$. Consequently, any converse below~$4$ must be genuinely probability-sensitive, as in the asymptotic $\LOCC$ spectrum of Jensen and Vrana~\cite{JensenVrana2020} or the degeneration error exponents of Bug\'ar and Vrana~\cite{BugarVrana2025} (where, to our knowledge, no seven-party spectral point is known to separate $G_7(b,2b)$). Likewise, the cut-type network and GHZ-distillation bounds of~\cite{ShekharElkouss2026,IshiharaRogaTakeoka2026,NeumannEtAl2026} reduce to the partition ceiling $\tau=4b$ on $G_7(b,2b)$. Theorem~\ref{thm:main-converse} overcomes both limitations by coupling probability-sensitive comparison inputs directly to the crossing rank constraint $\rank(J^\times)\le m$ on the internal $pq$ bond.
+
+\paragraph{Open problems.}
+Theorem~\ref{thm:main-converse} answers Nilsson's asymptotic rate question in the negative by proving $C_{\CKA}=C_{\GHZ}^{\LOCC}\le C_{\GHZ}^{\SEP}\le 95/24 < 4$, but pinning down the exact asymptotic capacity inside the interval $[23/6, 95/24]=[3.833\ldots, 3.958\ldots]$ remains open. In particular, it is open whether any non-stabilizer protocol can beat the stabilizer rate $23/6$ asymptotically, whether the exact ($F=1,p>0$) heralded subrank at $b=1,w=2$ exceeds $12$ beyond label-copying maps, whether deterministic exact $27$-bit distillation is possible at $b=7$, and whether an unaveraged pointwise isometric strong converse holds for arbitrary unit physical four-cycle tensors (see Remark~\ref{rem:iscc}).
+
+\paragraph{Organization.}
+Section~\ref{sec:converse} proves Theorem~\ref{thm:main-converse}, including the one-sided asymmetric $L$-cut, three-lines interpolation, variable-weight reduction, catalytic slice proof, finite-block $b=1$ bound, and sharpness remarks. Section~\ref{sec:decoding} proves Theorem~\ref{thm:decoding} via coherent dilation, Gaussian erasure, random binning, and mirror symmetrization. Section~\ref{sec:restricted} proves Theorem~\ref{thm:restricted}. Section~\ref{sec:obstructions} proves Theorem~\ref{thm:obstructions} and records four auxiliary structural barriers. Section~\ref{sec:finite} proves Theorem~\ref{thm:finite}. Section~\ref{sec:verify} documents the standalone zero-float symbolic verifier \texttt{verify\_7site.py}.
+
+% ============================================================================
+\section{Four-cycle strong converse, catalysis, and tightness barriers}\label{sec:converse}
+% ============================================================================
+
+This section proves Theorem~\ref{thm:main-converse}. Throughout Sections~\ref{sec:converse-setup}--\ref{sec:converse-interp}, $h\ge 1$ and $1\le m\le h^3$ are arbitrary positive integers, $D=h^2$, $M=D^2=h^4$, $K\ge 1$ is an arbitrary integer, $\xi:=M/K$, and $2^{-\Delta}:=m/h^3\le 1$ (so $\Delta=\log(h^3/m)\ge 0$).
+
+\subsection{Refined product Kraus operators and comparison inputs}\label{sec:converse-setup}
+
+Let $\cE$ be a trace-nonincreasing separable map on the seven-site input state $|\Psi_{\mathrm{in}}\rangle$ of $\cG_7(h,m)$ with terminal output space $\cH_A^{\mathrm{out}}\otimes\cH_B^{\mathrm{out}}\otimes\cH_C^{\mathrm{out}}$ containing $(\CC^K)^{\otimes 3}$. If $\dim\cH_j^{\mathrm{out}}>K$ for some $j\in\{A,B,C\}$, let $\Pi_j:\cH_j^{\mathrm{out}}\to\CC^K$ be the orthogonal projection onto the target subspace; replacing $\cE$ by $(\Pi_A\otimes\Pi_B\otimes\Pi_C)\cE(\cdot)(\Pi_A\otimes\Pi_B\otimes\Pi_C)^*$ preserves both the separable structure and $pF=\langle\GHZ_K|\cE(\Psi_{\mathrm{in}})|\GHZ_K\rangle$, while reducing the total output trace to $\tilde{p}\le p$. Since $p^{1/4}F=(pF)/p^{3/4}\le (\tilde{p}\tilde{F})/\tilde{p}^{3/4}=\tilde{p}^{1/4}\tilde{F}$ (for $\tilde{p}>0$; if $\tilde{p}=0$ then $F=0$ and~\eqref{eq:thm1-main} is trivial), we may assume every terminal Kraus matrix has output dimension $K$, with total projected output norm squared $\sum_z\|\psi_z\|_2^2\le p$ and $\sum_z|\langle\GHZ_K,\psi_z\rangle|^2=pF$.
+
+In finite dimensions, the Choi operator of any trace-nonincreasing separable map lies in the closed convex cone generated by the compact set of normalized pure product projectors across the seven sites; by Carath\'eodory's theorem, $\cE$ admits an exact \emph{finite} decomposition into product Kraus operators. Expanding any discarded local environment or helper output system in a local orthonormal basis refines $\cE$ into a finite family $\{K_z\}_{z\in\mathcal{Z}}$ of product Kraus operators satisfying $\sum_{z\in\mathcal{Z}}K_z^*K_z\le I$, where each
+\[
+  K_z = T_{A,z}\otimes T_{B,z}\otimes T_{C,z}
+        \otimes \langle r_{0,z}| \otimes \langle s_{0,z}|
+        \otimes \langle q_{0,z}| \otimes \langle p_{0,z}|
+\]
+consists of $K\times M$ terminal matrices $T_{j,z}$ ($j\in\{A,B,C\}$) and helper bras at $r,s,q,p$.
+
+Suppressing the branch index $z$, write the four helper bra entries in the computational port bases as arrays $R_0[xf,\ell g]$, $S_0[ye,\ell t]$, $Q_0[ug,\omega]$, and $P_0[vt,\omega]$, where $x,y,u,e,f,v\in[D]$, $\ell,g,t\in[h]$, and $\omega\in[m]$. Contract the $pq$ Bell pair $|\Phi^+_m\rangle$ into the joint array
+\[
+  J_0[uv,gt] := m^{-1/2}\sum_{\omega\in[m]} Q_0[ug,\omega]\,P_0[vt,\omega].
+\]
+Crucially, its realignment $J_0^\times[gu,tv]:=J_0[uv,gt]$ (an $hD\times hD$ matrix) satisfies
+\begin{equation}\label{eq:J-rank}
+  \rank(J_0^\times) \;\le\; m.
+\end{equation}
+
+Extending the comparison-input Kraus-normalization framework of Nilsson~\cite[Section~8.5]{Nilsson2026}, we evaluate the trace-nonincreasing condition $\sum_z\tr(K_z\rho^{(k)}K_z^*)\le 1$ on four comparison input density matrices $\rho^{(1)},\rho^{(2)},\rho^{(3)},\rho^{(4)}$ on the seven sites:
+\begin{itemize}
+  \item $\rho^{(1)}$: replace all six outer Bell pairs and the three inner pairs $rs,rq,sp$ by independent maximally mixed halves ($I_D/D$ or $I_h/h$), retaining only the pure Bell pair $|\Phi^+_m\rangle\langle\Phi^+_m|$ on $pq$.
+  \item $\rho^{(2)}$: same as $\rho^{(1)}$, except that $rs$ is also restored as $|\Phi^+_h\rangle\langle\Phi^+_h|$.
+  \item $\rho^{(3)}$: replace only the six outer Bell pairs by independent maximally mixed halves, restoring all four inner Bell pairs $rs,rq,sp,pq$.
+  \item $\rho^{(4)}$: same as $\rho^{(1)}$, except that $sp$ is also restored as $|\Phi^+_h\rangle\langle\Phi^+_h|$.
+\end{itemize}
+Because $\rho^{(1)}$ factors across $\{A,B,C,r,s,\{q,p\}\}$, the branch probability $v_z:=\tr(K_z\rho^{(1)}K_z^*)$ equals
+\[
+  v_z = \left(\prod_{j\in\{A,B,C\}}\frac{\|T_j\|_2^2}{M}\right)
+        \frac{\|R_0\|_2^2}{D^2 h^2}
+        \frac{\|S_0\|_2^2}{D^2 h^2}
+        \frac{\|J_0\|_2^2}{D^2 h^2}.
+\]
+Notice that $v_z=0$ if and only if at least one of $T_A,T_B,T_C,R_0,S_0,J_0$ vanishes identically (including the case where $Q_0,P_0\ne 0$ but their $pq$-contraction $J_0=0$); in every such case the actual branch output $\psi_z=K_z|\Psi_{\mathrm{in}}\rangle$ vanishes identically, so records with $v_z=0$ may be discarded without changing $p$, $pF$, or the upper bounds $\sum_z\tr(K_z\rho^{(k)}K_z^*)\le 1$.
+
+For every surviving record $z$ with $v_z>0$, define the normalized operators
+\[
+  G_j := \frac{\sqrt{M}}{\|T_j\|_2}\,T_j \quad (j=A,B,C), \qquad
+  H := \frac{h}{\|H_0\|_2}\,H_0 \quad (H=R,S,J),
+\]
+so that $\|G_j\|_2^2=M$ and $\|R\|_2^2=\|S\|_2^2=\|J\|_2^2=h^2=D$, while $\rank(J^\times)\le m$ is preserved. Define the contracted six-port tensor $\Phi_z$ and the two intermediate contractions
+\begin{align*}
+  \Phi_z[x,y,u,e,f,v] &:= h^{-3/2}\sum_{\ell,g,t\in[h]} R_{xf,\ell g}\,S_{ye,\ell t}\,J_{uv,gt}, \\
+  N^{RS}[xf,ye,g,t] &:= \sum_{\ell\in[h]} R_{xf,\ell g}\,S_{ye,\ell t}, &
+  a_z &:= h^{-3/2}\|N^{RS}\|_2, \\
+  N^{SJ}[ye,\ell,uv,g] &:= \sum_{t\in[h]} S_{ye,\ell t}\,J_{uv,gt}, &
+  c_z &:= h^{-3/2}\|N^{SJ}\|_2.
+\end{align*}
+Since the six outer Bell pairs contribute amplitude $D^{-3}$ and the three remaining inner pairs $rs,rq,sp$ contribute $h^{-3/2}$, substituting $T_j=(\|T_j\|_2/\sqrt{M})G_j$ and $H_0=(\|H_0\|_2/h)H$ cancels $D^{-3}$ against the three factors $D$ in $\sqrt{v_z}$, giving the exact branch output formula
+\begin{equation}\label{eq:psi-z}
+  \psi_z = \sqrt{v_z}\,(G_{A,z}\otimes G_{B,z}\otimes G_{C,z})\Phi_z.
+\end{equation}
+Evaluating $\tr(K_z\rho^{(k)}K_z^*)$ on the factorizations $\{A,B,C,\{r,s\},\{q,p\}\}$ (for $\rho^{(2)}$), $\{A,B,C,\allowbreak\{r,s,q,p\}\}$ (for $\rho^{(3)}$), and $\{A,B,C,r,\{s,q,p\}\}$ (for $\rho^{(4)}$) yields
+\begin{align*}
+  \tr(K_z\rho^{(2)}K_z^*) &= \left(\prod_{j}\frac{\|T_j\|_2^2}{M}\right)\frac{\|J_0\|_2^2}{D^2h^2}\cdot\frac{\|\sum_\ell R_0 S_0\|_2^2}{D^4 h^3} = v_z a_z^2, \\
+  \tr(K_z\rho^{(3)}K_z^*) &= \left(\prod_{j}\frac{\|T_j\|_2^2}{M}\right)\frac{\|\sum_{\ell,g,t} R_0 S_0 J_0\|_2^2}{D^6 h^3} = v_z\|\Phi_z\|_2^2, \\
+  \tr(K_z\rho^{(4)}K_z^*) &= \left(\prod_{j}\frac{\|T_j\|_2^2}{M}\right)\frac{\|R_0\|_2^2}{D^2h^2}\cdot\frac{\|\sum_t S_0 J_0\|_2^2}{D^4 h^3} = v_z c_z^2.
+\end{align*}
+Because $\sum_z K_z^*K_z\le I$ and $\tr(\rho^{(k)})=1$, we obtain the four universal comparison bounds
+\begin{equation}\label{eq:comp-bounds}
+  \sum_z v_z \le 1, \qquad
+  \sum_z v_z a_z^2 \le 1, \qquad
+  \sum_z v_z\|\Phi_z\|_2^2 \le 1, \qquad
+  \sum_z v_z c_z^2 \le 1.
+\end{equation}
+These are separate density-matrix trace inequalities and require no independence or orthogonality across records $z$.
+
+\subsection{One-sided asymmetric \texorpdfstring{$L$}{L}-cut averaged isometric estimate}\label{sec:converse-iso}
+
+For each record $z$, let $V_{A,z},V_{B,z},V_{C,z}:\CC^K\to\CC^{D^2}$ be arbitrary linear contractions ($\|V_{j,z}\|_\infty\le 1$), allowing $K>M$, rank deficiency, and arbitrary dependence on $z$. Reshape the $i$-th columns ($i\in[K]$) into $D\times D$ matrices $A_i[x,y]$, $B_i[u,e]$, $C_i[f,v]$, so that $\sum_i|A_i\rangle\langle A_i|\le I_{XY}$, $\sum_i|B_i\rangle\langle B_i|\le I_{UE}$, and $\sum_i|C_i\rangle\langle C_i|\le I_{FV}$. Taking partial traces immediately gives, for each family (e.g.\ at $B$),
+\begin{equation}\label{eq:fam-bounds}
+  \|B_i\|_\infty \le \|B_i\|_2 \le 1, \qquad
+  \sum_{i=0}^{K-1} B_i B_i^* \le D I_U, \qquad
+  \sum_{i=0}^{K-1} B_i^* B_i \le D I_E,
+\end{equation}
+and analogously for $A_i$ and $C_i$. Define the target test vector
+\[
+  \Gamma_z := K^{-1/2}\sum_{i=0}^{K-1} |A_i\rangle_{XY}\otimes |B_i\rangle_{UE}\otimes |C_i\rangle_{FV}.
+\]
+
+\begin{lemma}[Averaged isometric overlap bound]\label{lem:avg-iso}
+For every record $z$ with $v_z>0$ and every triple of contractive families $(A_i,B_i,C_i)_{i=0}^{K-1}$,
+\begin{equation}\label{eq:pointwise-1-12}
+  |\langle\Gamma_z,\Phi_z\rangle| \;\le\; \sqrt{\xi}\,2^{-\Delta/12}\bigl(\|\Phi_z\|_2 + 4a_z + c_z\bigr).
+\end{equation}
+Consequently, combining~\eqref{eq:pointwise-1-12} with~\eqref{eq:comp-bounds} in $L^2(v)$ yields
+\begin{equation}\label{eq:avg-iso}
+  \left(\sum_z v_z\,|\langle\Gamma_z,\Phi_z\rangle|^2\right)^{1/2}
+  \;\le\; 6\sqrt{\xi}\,2^{-\Delta/12}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a record $z$ with $v_z>0$ and suppress $z$ from $R,S,J,\Gamma,A_i,B_i,C_i$. If $c_z=0$, then $\sum_t S_{ye,\ell t}J_{uv,gt}=0$ identically, whence $\Phi_z=0$ and~\eqref{eq:pointwise-1-12} holds trivially. Assume therefore that $c_z>0$. We proceed in five steps.
+
+\paragraph{Step 1: One-sided singular-value cut at helper $R$ only.}
+Set $L:=2^{\Delta/12}\ge 1$ (indeed every bound in this step holds for any $L>0$). View $R$ as a $D^2\times h^2$ matrix $R[xf,\ell g]$ and let $\Pi_R^{\mathrm{hi}}$ be the orthogonal projection onto its left singular subspace corresponding to singular values strictly greater than $L$, with complement $\Pi_R:=I_{XF}-\Pi_R^{\mathrm{hi}}$. Since $\|R\|_2^2=D$, we have $\rank(\Pi_R^{\mathrm{hi}})\le D/L^2$. Leave both $S$ and $J$ completely untouched, and set $R_{\mathrm{ret}}:=\Pi_R R$, $\Phi_{\mathrm{ret}}:=(\Pi_R\otimes I_{YEUV})\Phi_z$, and $N^{RS}_{\mathrm{ret}}:=(\Pi_R\otimes I_{YEgt})N^{RS}$. Then
+\begin{equation}\label{eq:step1-bounds}
+  \|R_{\mathrm{ret}}[xf,\ell g]\|_\infty \le L, \qquad
+  \|N^{RS}_{\mathrm{ret}}\|_2 \le h^{3/2}a_z, \qquad
+  \rank(J^\times) \le m.
+\end{equation}
+To control the discarded overlap $\langle\Gamma,\Phi_z-\Phi_{\mathrm{ret}}\rangle=\langle(\Pi_R^{\mathrm{hi}}\otimes I)\Gamma,\Phi_z\rangle$, write $|\Gamma\rangle=(I_{XY}\otimes V_B\otimes I_{FV})|\widetilde{\Gamma}\rangle$ with $|\widetilde{\Gamma}\rangle=K^{-1/2}\sum_i|A_i\rangle_{XY}|i\rangle_{\tilde{B}}|C_i\rangle_{FV}$. Because $V_B^*V_B\le I_K$, for every vector $|\phi\rangle\in\cH_{XYFV}$,
+\begin{align*}
+  \langle\phi|\rho^\Gamma_{XYFV}|\phi\rangle
+  &= \langle\widetilde{\Gamma}|(|\phi\rangle\langle\phi|\otimes V_B^*V_B)|\widetilde{\Gamma}\rangle
+  \le \langle\widetilde{\Gamma}|(|\phi\rangle\langle\phi|\otimes I_K)|\widetilde{\Gamma}\rangle \\
+  &= \langle\phi|\Bigl(K^{-1}\sum_i |A_i\rangle\langle A_i|\otimes |C_i\rangle\langle C_i|\Bigr)|\phi\rangle.
+\end{align*}
+Tracing out $Y$ and $V$ preserves positive semidefinite order and, using $C_i C_i^*\le I_F$ and $\sum_i A_i A_i^*\le D I_X$ from~\eqref{eq:fam-bounds}, yields
+\[
+  \rho^\Gamma_{XF} \le K^{-1}\sum_i (A_i A_i^*)\otimes (C_i C_i^*) \le \frac{D}{K}\,I_{XF}.
+\]
+Hence $\|(\Pi_R^{\mathrm{hi}}\otimes I)\Gamma\|_2^2=\tr(\Pi_R^{\mathrm{hi}}\rho^\Gamma_{XF})\le (D/L^2)(D/K)=\xi/L^2$, so Cauchy--Schwarz gives
+\begin{equation}\label{eq:err1}
+  |\langle\Gamma,\Phi_z-\Phi_{\mathrm{ret}}\rangle| \;\le\; \frac{\sqrt{\xi}\,\|\Phi_z\|_2}{L} \;=\; \sqrt{\xi}\,2^{-\Delta/12}\|\Phi_z\|_2.
+\end{equation}
+
+\paragraph{Step 2: Open-wire matrix grouping.}
+Reshape $R_{\mathrm{ret}}$ and the uncut $S$ into $hD\times hD$ matrices
+\[
+  \cR[gf,\ell x] := (R_{\mathrm{ret}})_{xf,\ell g}, \qquad
+  \cS[\ell y,te] := S_{ye,\ell t},
+\]
+and for each $i\in[K]$ define $hD\times hD$ matrices on $(gf)|(te)$ by
+\[
+  N_i := \cR(I_h\otimes\overline{A_i})\cS, \qquad
+  Z_i[gf,te] := \sum_{u,v\in[D]} \overline{J_{uv,gt}}\,B_i[u,e]\,C_i[f,v].
+\]
+By direct expansion (recalling that $\langle\cdot,\cdot\rangle$ conjugates the first argument), the retained overlap equals
+\begin{equation}\label{eq:retained-id}
+  \langle\Gamma,\Phi_{\mathrm{ret}}\rangle
+  = \frac{1}{\sqrt{K}\,h^{3/2}}\sum_{i=0}^{K-1}\langle Z_i,N_i\rangle.
+\end{equation}
+We verify three exact quadratic bounds:
+\begin{equation}\label{eq:three-quad}
+  \sum_{i=0}^{K-1}\|N_i\|_2^2 \le h^3 a_z^2, \qquad
+  \sum_{i=0}^{K-1}\|\cR^* Z_i\|_2^2 \le h^3 L^2, \qquad
+  \sum_{i=0}^{K-1}\|Z_i\cS^*\|_2^2 \le h^3 c_z^2.
+\end{equation}
+For the first, $N_i[gf,te]=\sum_{x,y}\overline{A_i[x,y]}\,N^{RS}_{\mathrm{ret}}[xf,ye,g,t]$, so summing squared moduli over $i$ via $\sum_i|A_i\rangle\langle A_i|\le I_{XY}$ gives $\sum_i\|N_i\|_2^2\le\|N^{RS}_{\mathrm{ret}}\|_2^2\le h^3 a_z^2$.
+For the second,
+\[
+  (\cR^*Z_i)[\ell x,te]
+  = \sum_{u\in[D]}\!\left(\sum_{f,v\in[D]} C_i[f,v]\,\overline{\sum_{g\in[h]}(R_{\mathrm{ret}})_{xf,\ell g}\,J_{uv,gt}}\right)B_i[u,e].
+\]
+For each fixed $i$, viewing $B_i^{\mathsf{T}}$ as a contraction from $u$ to $e$ ($\|B_i\|_\infty\le 1$) removes the $B_i$ factor without increasing the Hilbert--Schmidt norm; next, summing over $i$ via the full family bound $\sum_i|C_i\rangle\langle C_i|\le I_{FV}$ leaves at most $\|\sum_g R_{\mathrm{ret}} J\|_2^2$. For each fixed $\ell\in[h]$, the map $g\mapsto xf$ with entries $(R_{\mathrm{ret}})_{xf,\ell g}$ is a column restriction of $R_{\mathrm{ret}}[xf,\ell g]$ and hence has operator norm at most $L$ by~\eqref{eq:step1-bounds}. Summing over the $h$ values of $\ell$ gives $\sum_i\|\cR^* Z_i\|_2^2\le h L^2\|J\|_2^2=h^3 L^2$.
+For the third,
+\[
+  (Z_i\cS^*)[gf,\ell y]
+  = \sum_{v\in[D]} C_i[f,v]\!\left(\sum_{u,e\in[D]} B_i[u,e]\,\overline{\sum_{t\in[h]} S_{ye,\ell t}\,J_{uv,gt}}\right).
+\]
+Removing the contraction $C_i$ from $v$ to $f$ ($\|C_i\|_\infty\le 1$) for each fixed $i$ and then summing over $i$ via $\sum_i|B_i\rangle\langle B_i|\le I_{UE}$ yields $\sum_i\|Z_i\cS^*\|_2^2\le\|\sum_t S J\|_2^2=\|N^{SJ}\|_2^2=h^3 c_z^2$. Notice that keeping $S$ uncut makes this third bound depend on $c_z$ rather than $L$.
+
+\paragraph{Step 3: Asymmetric singular-value cut on the reshaped maps $\cR,\cS$.}
+Set $q_R:=2^{\Delta/6}$, $q_S:=2^{\Delta/12}c_z>0$, $\tau_R:=q_R/\sqrt{h}$, and $\tau_S:=q_S/\sqrt{h}$. Let $P$ be the orthogonal projection onto left singular vectors of $\cR$ with singular value strictly above $\tau_R$, and let $Q$ be the orthogonal projection onto right singular vectors of $\cS$ with singular value strictly above $\tau_S$. Put $N_i^0:=(I-P)N_i(I-Q)$. Because $\|(I-P)\cR\|_\infty\le\tau_R$, $\|\cS(I-Q)\|_\infty\le\tau_S$, and $\|I_h\otimes\overline{A_i}\|_\infty\le 1$, we have
+\[
+  \|N_i^0\|_\infty \le \tau_R\tau_S, \qquad
+  \sum_{i=0}^{K-1}\|N_i^0\|_2^2 \le \sum_{i=0}^{K-1}\|N_i\|_2^2 \le h^3 a_z^2.
+\]
+Moreover $\cR\cR^*\ge\tau_R^2 P$ and $\cS^*\cS\ge\tau_S^2 Q$ imply $\|PZ_i\|_2\le\tau_R^{-1}\|\cR^*Z_i\|_2$ and $\|Z_iQ\|_2\le\tau_S^{-1}\|Z_i\cS^*\|_2$. Writing $N_i-N_i^0=PN_i+(I-P)N_iQ$ and applying Cauchy--Schwarz over matrices and labels $i$ via~\eqref{eq:three-quad}, the cost of replacing $N_i$ by $N_i^0$ in~\eqref{eq:retained-id} is at most
+\begin{equation}\label{eq:err2}
+  \frac{1}{\sqrt{K}\,h^{3/2}}\left(\frac{h^3 a_z L}{\tau_R} + \frac{h^3 a_z c_z}{\tau_S}\right)
+  = \sqrt{\xi}\left(\frac{L}{q_R}+\frac{c_z}{q_S}\right)a_z
+  = 2\sqrt{\xi}\,2^{-\Delta/12} a_z.
+\end{equation}
+
+\paragraph{Step 4: Terminal Schmidt-coefficient threshold.}
+Put $s:=2^{-\Delta/12}\in(0,1]$. For each $i\in[K]$, split the singular value decomposition $B_i=B_i^++B_i^-$ into singular values $\ge s$ and $<s$, and similarly $C_i=C_i^++C_i^-$. Writing $Z_i(B,C)$ for the bilinear expression in Step~2, the discrepancy $Z_i(B_i,C_i)-Z_i(B_i^+,C_i^+)$ decomposes into $Z_i(B_i^-,C_i)+Z_i(B_i^+,C_i^-)$. Notice that $B_i^+(B_i^+)^*\le B_i B_i^*$ holds \emph{term-by-term for each $i$} because the retained and discarded singular subspaces of $B_i$ are orthogonal; summing over $i$ gives $\sum_i B_i^+(B_i^+)^*\le D I_U$ without requiring any orthogonality across distinct $i$. In $Z_i(B_i^-,C_i)$, using $\|B_i^-\|_\infty\le s$ on the $u\to e$ leg and $\sum_i C_i^*C_i\le D I_V$ on the $v\to f$ leg gives $\sum_i\|Z_i(B_i^-,C_i)\|_2^2\le s^2 D\|J\|_2^2=s^2 h^4$. Symmetrically, using $\|C_i^-\|_\infty\le s$ and $\sum_i B_i^+(B_i^+)^*\le D I_U$ gives $\sum_i\|Z_i(B_i^+,C_i^-)\|_2^2\le s^2 h^4$. Pairing with $N_i^0$ by Cauchy--Schwarz, the cost in~\eqref{eq:retained-id} is at most
+\begin{equation}\label{eq:err3}
+  \frac{2\sqrt{s^2 h^4}\sqrt{h^3 a_z^2}}{\sqrt{K}\,h^{3/2}}
+  = 2\sqrt{\xi}\,s a_z
+  = 2\sqrt{\xi}\,2^{-\Delta/12} a_z.
+\end{equation}
+
+\paragraph{Step 5: Trace duality across the $pq$ bond.}
+The remaining sum in~\eqref{eq:retained-id} equals $(\sqrt{K}h^{3/2})^{-1}\sum_{g,u,t,v} J^\times[gu,tv]\,H[gu,tv]$, where
+\[
+  H[gu,tv] := \sum_{i=0}^{K-1}\sum_{f,e\in[D]} N_i^0[gf,te]\,\overline{B_i^+[u,e]}\,\overline{C_i^+[f,v]}.
+\]
+To bound $\|H\|_\infty$, test against arbitrary unit vectors $l\in\CC^{hD}$ and $r\in\CC^{hD}$ via the bilinear pairing $l^{\mathsf{T}}Hr$. Define $h\times D$ matrices
+\[
+  D_i[g,e] := \sum_{u\in[D]} l_{gu}\,\overline{B_i^+[u,e]}, \qquad
+  E_i[t,f] := \sum_{v\in[D]} r_{tv}\,\overline{C_i^+[f,v]}.
+\]
+Then $l^{\mathsf{T}}Hr=\sum_i\tr(N_i^0 M_i^{\mathsf{T}})$ where $M_i[gf,te]=D_i[g,e]E_i[t,f]$ equals $(D_i\otimes E_i^{\mathsf{T}})$ up to column permutation, so $\|M_i\|_1=\|D_i\|_1\|E_i\|_1$. Since $\|B_i\|_2\le 1$, each $B_i^+$ has rank at most $s^{-2}$, hence $\rank(D_i)\le s^{-2}$ and $\|D_i\|_1\le s^{-1}\|D_i\|_2$; likewise $\|E_i\|_1\le s^{-1}\|E_i\|_2$. Using the retained single-port bounds $\sum_i\overline{B_i^+(B_i^+)^*}\le D I_U$ and $\sum_i (C_i^+)^*C_i^+\le D I_V$, we have $\sum_i\|D_i\|_2^2\le D\|l\|_2^2=D$ and $\sum_i\|E_i\|_2^2\le D\|r\|_2^2=D$. By von Neumann trace duality and Cauchy--Schwarz over $i$,
+\[
+  |l^{\mathsf{T}}Hr|
+  \le \sum_{i=0}^{K-1}\|N_i^0\|_\infty\|D_i\|_1\|E_i\|_1
+  \le \frac{\tau_R\tau_S}{s^2}\left(\sum_i\|D_i\|_2^2\sum_i\|E_i\|_2^2\right)^{1/2}
+  \le \frac{D\tau_R\tau_S}{s^2},
+\]
+so $\|H\|_\infty\le D\tau_R\tau_S/s^2$. Finally, $\rank(J^\times)\le m$ and $\|J^\times\|_2=\|J\|_2=h$ imply $\|J^\times\|_1\le\sqrt{m}\,h$. Applying trace duality a second time bounds the remaining term in~\eqref{eq:retained-id} by
+\begin{equation}\label{eq:err4}
+  \frac{h\sqrt{m}\,D\tau_R\tau_S}{\sqrt{K}\,h^{3/2}s^2}
+  = \sqrt{\xi}\,2^{-\Delta/2}\frac{q_R q_S}{s^2}
+  = \sqrt{\xi}\,2^{-\Delta/2}\frac{2^{\Delta/6}\cdot 2^{\Delta/12}c_z}{2^{-\Delta/6}}
+  = \sqrt{\xi}\,2^{-\Delta/12} c_z.
+\end{equation}
+
+Summing~\eqref{eq:err1}, \eqref{eq:err2}, \eqref{eq:err3}, and~\eqref{eq:err4} proves the pointwise bound~\eqref{eq:pointwise-1-12}. Taking the $L^2(v)$ norm via Minkowski's inequality and~\eqref{eq:comp-bounds} (noting that $\sum_z v_z\le 1$ is not needed) yields~\eqref{eq:avg-iso}.
+\end{proof}
+
+\subsection{Unrestricted terminal filters via three-lines interpolation}\label{sec:converse-interp}
+
+We now complete the proof of Theorem~\ref{thm:main-converse}(a). If $F=0$ then~\eqref{eq:thm1-main} is trivial, so assume $F>0$.
+
+For each surviving record $z\in\mathcal{Z}$ and each terminal $j\in\{A,B,C\}$, let $G_{j,z}=\sum_{r=1}^{r_{j,z}}\lambda_{j,z,r}|u_{j,z,r}\rangle\langle w_{j,z,r}|$ be a reduced singular value decomposition retaining strictly positive singular values $\lambda_{j,z,r}>0$ (so $\sum_r\lambda_{j,z,r}^2=\|G_{j,z}\|_2^2=M$). For every $\zeta\in\CC$, define
+\begin{align*}
+  G_{j,z}(\zeta) &:= \sum_{r=1}^{r_{j,z}} \exp(\zeta\ln\lambda_{j,z,r})\,|u_{j,z,r}\rangle\langle w_{j,z,r}|, \\
+  \psi_z(\zeta) &:= \sqrt{v_z}\,\bigl(G_{A,z}(\zeta)\otimes G_{B,z}(\zeta)\otimes G_{C,z}(\zeta)\bigr)\Phi_z,
+\end{align*}
+and set $f_z(\zeta):=\langle\GHZ_K,\psi_z(\zeta)\rangle$. Because $\mathcal{Z}$ is finite and the inner product is linear in $\psi_z(\zeta)$, each $f_z(\zeta)$ is an entire finite exponential sum, uniformly bounded on the vertical strip $0\le\RePart\zeta\le 4/3$, with $G_{j,z}(1)=G_{j,z}$ and $\psi_z(1)=\psi_z$ regardless of zero or repeated singular values or whether $K\gtrless M$.
+
+\begin{itemize}
+  \item \emph{Left boundary $\RePart\zeta=0$:} For every $y\in\RR$, $G_{j,z}(\iu y)$ is a partial isometry, so its adjoint $G_{j,z}(\iu y)^*:\CC^K\to\CC^M$ is a contraction. Setting $\Gamma_z(y):=(G_{A,z}(\iu y)^*\otimes G_{B,z}(\iu y)^*\otimes G_{C,z}(\iu y)^*)|\GHZ_K\rangle$, Lemma~\ref{lem:avg-iso} applies directly and gives
+  \[
+    \|f(\iu y)\|_2 = \left(\sum_z v_z\,|\langle\Gamma_z(y),\Phi_z\rangle|^2\right)^{1/2}
+    \le 6\sqrt{\xi}\,2^{-\Delta/12}.
+  \]
+  \item \emph{Right boundary $\RePart\zeta=4/3$:} For each $j,z$ and $y\in\RR$, define the $K\times K$ normal operator $M_{j,z}(y):=\sum_{r=1}^{r_{j,z}}\lambda_{j,z,r}^{1/3+\iu y}|u_{j,z,r}\rangle\langle u_{j,z,r}|$ on $\CC^K$. By orthonormality of $\{|u_{j,z,r}\rangle\}$, we have $M_{j,z}(y)G_{j,z}=G_{j,z}(4/3+\iu y)$ identically for every shape $K\times M$. Moving $M_{j,z}(y)$ onto $|\GHZ_K\rangle$ leaves the actual output vector $\psi_z$ in place:
+  \[
+    f_z(4/3+\iu y) = \bigl\langle (M_{A,z}(y)^*\otimes M_{B,z}(y)^*\otimes M_{C,z}(y)^*)\GHZ_K,\;\psi_z\bigr\rangle.
+  \]
+  Extend each $\{|u_{j,z,r}\rangle\}$ to an orthonormal basis of $\CC^K$ by padding zero singular values $\lambda_{j,z,r}=0$ ($r>r_{j,z}$). In these three orthonormal output bases, the squared weight of the modified target at index triple $(r_A,r_B,r_C)$ obeys AM--GM:
+  \[
+    (\lambda_{A,z,r_A}\lambda_{B,z,r_B}\lambda_{C,z,r_C})^{2/3}
+    \le \frac{\lambda_{A,z,r_A}^2+\lambda_{B,z,r_B}^2+\lambda_{C,z,r_C}^2}{3}.
+  \]
+  Since every single-terminal marginal of $|\GHZ_K\rangle\langle\GHZ_K|$ equals $I_K/K$, summing over the three bases bounds the squared norm of $(M_{A,z}(y)^*\otimes M_{B,z}(y)^*\otimes M_{C,z}(y)^*)|\GHZ_K\rangle$ by $\sum_{j}\|G_{j,z}\|_2^2/(3K)=M/K=\xi$. Using $\sum_z\|\psi_z\|_2^2\le p$ and Cauchy--Schwarz over $z$ gives
+  \[
+    \|f(4/3+\iu y)\|_2 \le \sqrt{p\xi}.
+  \]
+\end{itemize}
+
+Let $u\in\CC^{\mathcal{Z}}$ be the unit vector $u_z:=f_z(1)/\|f(1)\|_2$ (well-defined since $\|f(1)\|_2=\sqrt{pF}>0$), and define the entire scalar function $g(\zeta):=\sum_z \overline{u_z} f_z(\zeta)$, which is bounded on the strip $0\le\RePart\zeta\le 4/3$. Then $|g(\iu y)|\le 6\sqrt{\xi}\,2^{-\Delta/12}$ and $|g(4/3+\iu y)|\le\sqrt{p\xi}$ for all $y\in\RR$. Applying Hadamard's three-lines theorem at $\zeta=1$ (proportion $\theta=3/4$ across $[0,4/3]$; explicitly, multiplying $g(\zeta)$ by $B_0^{-(1-3\zeta/4)}B_1^{-3\zeta/4}\exp(\varepsilon\zeta^2)$, applying the maximum modulus principle on rectangles $[0,4/3]\times[-R,R]$, and letting $R\to\infty$ then $\varepsilon\downarrow 0$) yields
+\[
+  \sqrt{pF} = g(1) \le \bigl(6\sqrt{\xi}\,2^{-\Delta/12}\bigr)^{1/4}\bigl(\sqrt{p\xi}\bigr)^{3/4}
+  \implies
+  p^{1/4}F \le \sqrt{6}\,\xi\,2^{-\Delta/24}.
+\]
+To remove $\sqrt{6}$, apply $\cE^{\otimes n}$ to $n$ independent copies of $\cG_7(h,m)$ and require success in all copies. Because $(\sum_z K_z^*K_z)^{\otimes n}\le I^{\otimes n}$, $\cE^{\otimes n}$ is a trace-nonincreasing separable map on $\cG_7(h^n,m^n)$ with target $|\GHZ_K\rangle^{\otimes n}\cong|\GHZ_{K^n}\rangle$, success probability $p^n$, conditional squared fidelity $F^n$, and deficit $n\Delta$, while $\sqrt{6}$ is independent of $n$. Hence $(p^n)^{1/4}F^n\le\sqrt{6}\,(h^4/K)^n 2^{-n\Delta/24}$; taking $n$-th roots and letting $n\to\infty$ establishes~\eqref{eq:thm1-main}.
+
+At $G_7(b,w)$ with $0\le w\le 3b$, taking logarithms of~\eqref{eq:thm1-main} gives $\log K\le 4b-\Delta/24-\frac{1}{4}\log p-\log F$. To include the partition ceiling $3b+w/2$ for all trace-nonincreasing separable maps, observe that on any terminal-separating partition $\pi$ (in particular $\{A,r,s\}|\{B,q\}|\{C,p\}$ of cut weight $6b+w$), the H\"older argument of~\cite[Lemma~1 and Proposition~2]{Nilsson2026} extends directly to $\SEP$ by replacing the tree-normalized branch distribution with $q(z):=\tr(K_z\rho_{\mathrm{prod}}K_z^*)$ tested against the product of block marginals ($\sum_z q(z)\le 1$), bounding the successful fidelity $pF$ and yielding $C_{\GHZ}^{\SEP}(G_7(b,w))\le\tau=\min\{4b,3b+w/2\}$ as $p,F\to 1$. Combining with Nilsson's trusted-helper equivalence $C_{\CKA}=C_{\GHZ}^{\LOCC}$ (\cite[Theorem~6]{Nilsson2026}) yields all capacity and heralded-exponent consequences of Theorem~\ref{thm:main-converse}(a). Notice that at $w=3b$ ($\Delta=0$, the merged six-site graph),~\eqref{eq:thm1-main} becomes $p^{1/4}F\le h^4/K$, which is attained with equality ($p=F=1,K=h^4$) by Nilsson's Bell-measurement protocol~\cite[Section~2]{Nilsson2026}.
+
+\subsection{Variable integer weight sequences}\label{sec:converse-var}
+
+\begin{proposition}[Proof of Theorem~\ref{thm:main-converse}(b)]\label{prop:var-weights}
+Let $\cG_7(\vec{D}(n))$ be a sequence of seven-site crossed Bell graphs with positive integer edge dimensions satisfying $\log D_e(n)=2bn+o(n)$ for each outer edge $e\in\{Ar,As,Bs,Bq,Cp,Cr\}$, $\log D_e(n)=bn+o(n)$ for each $e\in\{rs,rq,sp\}$, and $\log D_{pq}(n)=wn+o(n)$ for $0\le w\le 3b$, and set $\Delta:=3b-w\ge 0$. Every sequence of trace-nonincreasing separable maps on $\cG_7(\vec{D}(n))$ with $p_n>0$ satisfies $p_n^{1/4}F_n\le 2^{n(4b-\Delta/24)+o(n)}/K_n$.
+\end{proposition}
+
+\begin{proof}
+Set
+\[
+  h_n := \max\!\left\{D_{rs}(n),\; D_{rq}(n),\; D_{sp}(n),\; \bigl\lceil\sqrt{\max_{e\text{ outer}} D_e(n)}\bigr\rceil,\; \bigl\lceil D_{pq}(n)^{1/3}\bigr\rceil\right\},
+  \qquad
+  m_n := D_{pq}(n).
+\]
+Then $1\le m_n\le h_n^3$ automatically, and because $w\le 3b$ we have $\log h_n = bn + o(n)$ and $\log m_n = wn + o(n)$. Whenever $D_1\ge D_2\ge 1$, the uniform Schmidt spectrum $(1/D_1,\dots,1/D_1)$ of $|\Phi^+_{D_1}\rangle$ is majorized by $(1/D_2,\dots,1/D_2,0,\dots,0)$ of $|\Phi^+_{D_2}\rangle$, so Nielsen's majorization theorem~\cite{Nielsen1999} gives an exact deterministic bipartite $\LOCC$ map $|\Phi^+_{D_1}\rangle\to|\Phi^+_{D_2}\rangle$. Applying this independently on each of the ten edges deterministically prepares $\cG_7(\vec{D}(n))$ from $\cG_7(h_n,m_n)$ via $\LOCC\subset\SEP$. Composing with any trace-nonincreasing separable map on $\cG_7(\vec{D}(n))$ and applying~\eqref{eq:thm1-main} yields
+\[
+  p_n^{1/4}F_n \;\le\; \frac{h_n^4}{K_n}\left(\frac{m_n}{h_n^3}\right)^{1/24}
+  \;=\; \frac{2^{n(4b-\Delta/24)+o(n)}}{K_n}. \qedhere
+\]
+\end{proof}
+
+\subsection{Direct catalytic slice bound and exact pure-catalyst invariance}\label{sec:converse-cat}
+
+We next prove Theorem~\ref{thm:main-converse}(c). Replacing three-lines interpolation by a direct common-span singular-value cut across product-basis slices of an auxiliary state handles arbitrary entangled or mixed consumed auxiliaries cleanly at fixed block length.
+
+\begin{proposition}[Proof of Theorem~\ref{thm:main-converse}(c)]\label{prop:catalysis}
+Let $\cE$ be a trace-nonincreasing separable map acting on $\cG_7(h,m)$ together with a seven-party auxiliary state $\tau_{\mathrm{aux}}$ on local Hilbert spaces of total product dimension $L_{\mathrm{cat}}=\prod_{v\in V}L_v$.
+\begin{enumerate}
+  \item[(i)] If $\cE(\Psi_{\mathrm{in}}\otimes\tau_{\mathrm{aux}})$ achieves success probability $p>0$ and conditional squared fidelity $F$ with $|\GHZ_K\rangle$, then $p^{1/4}F\le L_{\mathrm{cat}}\,h^4 2^{-\Delta/24}/K$.
+  \item[(ii)] If $\tau_{\mathrm{aux}}=|\tau\rangle\langle\tau|$ is a finite pure catalyst returned \emph{exactly} on success, i.e., $\cE(\Psi_{\mathrm{in}}\otimes|\tau\rangle\langle\tau|)=\tilde{\sigma}_{\mathrm{out}}\otimes|\tau\rangle\langle\tau|$ with $\tr(\tilde{\sigma}_{\mathrm{out}})=p>0$ and $\langle\GHZ_K|\tilde{\sigma}_{\mathrm{out}}|\GHZ_K\rangle=pF$, then $p^{1/4}F\le h^4 2^{-\Delta/24}/K$ with no factor $L_{\mathrm{cat}}$ (approximate or correlated catalysis is not covered).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We first prove~(i) for a pure auxiliary state $|\tau\rangle=\sum_{\alpha=1}^{L_{\mathrm{cat}}}\tau_\alpha|\alpha\rangle$ expanded in a product orthonormal basis $\{|\alpha\rangle\}_{\alpha=1}^{L_{\mathrm{cat}}}$ of $\bigotimes_{v\in V}\CC^{L_v}$, with $\sum_\alpha|\tau_\alpha|^2=1$. As in Section~\ref{sec:converse-setup}, refine $\cE$ into a finite list of product Kraus operators $\{K_z\}_{z\in\mathcal{Z}}$ with $\sum_z K_z^*K_z\le I_{\mathrm{net}}\otimes I_{\mathrm{aux}}$ and project terminal outputs onto $(\CC^K)^{\otimes 3}$. For each slice $\alpha\in\{1,\dots,L_{\mathrm{cat}}\}$, define the unassisted product Kraus operator $K_{z,\alpha}$ on $\cH_{\mathrm{net}}$ by contracting the auxiliary input of $K_z$ with $|\alpha\rangle$. Because $\sum_z K_{z,\alpha}^*K_{z,\alpha}=\langle\alpha|(\sum_z K_z^*K_z)|\alpha\rangle\le I_{\mathrm{net}}$ holds for each fixed $\alpha$, summing over both $\alpha$ and $z$ on any comparison input $\rho^{(k)}$ ($k=1,2,3,4$) satisfies
+\[
+  \sum_{\alpha=1}^{L_{\mathrm{cat}}}\sum_{z\in\mathcal{Z}} \tr(K_{z,\alpha}\rho^{(k)}K_{z,\alpha}^*) \;\le\; L_{\mathrm{cat}}.
+\]
+Let $|\psi_{z,\alpha}\rangle:=K_{z,\alpha}|\Psi_{\mathrm{in}}\rangle$, so the actual branch output is $|\psi_z\rangle=\sum_\alpha\tau_\alpha|\psi_{z,\alpha}\rangle$ with $\sum_z\|\psi_z\|_2^2\le p$ and $\sum_z|\langle\GHZ_K,\psi_z\rangle|^2=pF$.
+
+Fix a threshold $t>0$. For every $(z,\alpha)$ with positive comparison weight $v_{z,\alpha}>0$ and each terminal $j\in\{A,B,C\}$, let $G_{j,z,\alpha}$ be the normalized terminal matrix ($\|G_{j,z,\alpha}\|_2^2=M$) and let $V_{j,z,\alpha}^{>t}\subseteq\CC^K$ be the left singular subspace of $G_{j,z,\alpha}$ with singular values strictly exceeding $t$; then $\dim(V_{j,z,\alpha}^{>t})<M/t^2$. Define the \emph{common discarded subspace} across all slices $\alpha$ for branch $z$,
+\[
+  W_{j,z} := \spn\!\left(\bigcup_{\alpha:\,v_{z,\alpha}>0} V_{j,z,\alpha}^{>t}\right),
+  \qquad \dim(W_{j,z}) \le L_{\mathrm{cat}}\,\frac{M}{t^2},
+\]
+and set $\Pi_{j,z}:=I_K-\Proj(W_{j,z})$ and $P_z:=\Pi_{A,z}\otimes\Pi_{B,z}\otimes\Pi_{C,z}$.
+
+For the discarded component, decomposing $I-P_z=(I-\Pi_{A,z})\otimes I\otimes I+\Pi_{A,z}\otimes(I-\Pi_{B,z})\otimes I+\Pi_{A,z}\otimes\Pi_{B,z}\otimes(I-\Pi_{C,z})$ and using that every single-terminal marginal of $|\GHZ_K\rangle$ is $I_K/K$ gives
+\[
+  \|(I-P_z)|\GHZ_K\rangle\|_2 \;\le\; \sum_{j\in\{A,B,C\}}\sqrt{\frac{\dim(W_{j,z})}{K}} \;\le\; \frac{3\sqrt{L_{\mathrm{cat}}\xi}}{t}.
+\]
+By Cauchy--Schwarz over $z$ and $\sum_z\|\psi_z\|_2^2\le p$,
+\[
+  \left(\sum_z |\langle(I-P_z)\GHZ_K,\psi_z\rangle|^2\right)^{1/2}
+  \;\le\; \frac{3\sqrt{L_{\mathrm{cat}}\xi p}}{t}.
+\]
+For the retained component, Cauchy--Schwarz over $\alpha$ (using $\sum_\alpha|\tau_\alpha|^2=1$) yields
+\[
+  \sum_z |\langle\GHZ_K|P_z|\psi_z\rangle|^2
+  = \sum_z \left|\sum_\alpha \tau_\alpha\langle\GHZ_K|P_z|\psi_{z,\alpha}\rangle\right|^2
+  \le \sum_{\alpha,z} |\langle\GHZ_K|P_z|\psi_{z,\alpha}\rangle|^2.
+\]
+Because $\Pi_{j,z}$ annihilates $V_{j,z,\alpha}^{>t}$ for every $(z,\alpha)$ with $v_{z,\alpha}>0$, we have $\|\Pi_{j,z}G_{j,z,\alpha}\|_\infty\le t$, so $t^{-1}(\Pi_{j,z}G_{j,z,\alpha})^*:\CC^K\to\CC^M$ is a contraction. Applying~\eqref{eq:pointwise-1-12} to each pair $(z,\alpha)$ and taking the Minkowski norm over $(\alpha,z)$ with comparison sums bounded by $L_{\mathrm{cat}}$ gives
+\[
+  \left(\sum_{\alpha,z} |\langle\GHZ_K|P_z|\psi_{z,\alpha}\rangle|^2\right)^{1/2}
+  \;\le\; t^3\cdot 6\sqrt{L_{\mathrm{cat}}\xi}\,2^{-\Delta/12}.
+\]
+Combining the two pieces via Minkowski's inequality over $z$ gives
+\[
+  \sqrt{pF} \;\le\; \frac{3\sqrt{L_{\mathrm{cat}}\xi p}}{t} + 6 t^3\sqrt{L_{\mathrm{cat}}\xi}\,2^{-\Delta/12}.
+\]
+Choosing $t:=p^{1/8}2^{\Delta/48}>0$ equalizes the two powers and yields $\sqrt{pF}\le 9\sqrt{L_{\mathrm{cat}}\xi}\,p^{3/8}2^{-\Delta/48}$, whence $p^{1/4}F\le 81\,L_{\mathrm{cat}}\xi\,2^{-\Delta/24}$. Taking $n$-fold parallel tensor powers $\cE^{\otimes n}$ (auxiliary dimension $L_{\mathrm{cat}}^n$) and $n$-th roots eliminates the constant $81$, proving~\eqref{eq:thm1-cat} for every pure auxiliary state.
+
+If $\tau_{\mathrm{aux}}=\sum_r\mu_r|\tau_r\rangle\langle\tau_r|$ is mixed ($\mu_r>0,\sum_r\mu_r=1$), let $p_r,F_r$ be the success probability and conditional squared fidelity on pure component $|\tau_r\rangle$, so $p=\sum_r\mu_r p_r$ and $pF=\sum_r\mu_r p_r F_r$. Setting $B:=L_{\mathrm{cat}}h^4 2^{-\Delta/24}/K$, the pure case gives $p_r F_r^4\le B^4$ for every $r$ (trivially if $p_r=0$). By Jensen's inequality for the convex function $x\mapsto x^4$ under the probability weights $\nu_r:=\mu_r p_r/p$,
+\[
+  p F^4 = p\left(\sum_r \nu_r F_r\right)^4 \le p\sum_r \nu_r F_r^4 = \sum_r \mu_r p_r F_r^4 \le \sum_r \mu_r B^4 = B^4,
+\]
+proving $p^{1/4}F\le B$ for mixed auxiliaries as well.
+
+Finally, to prove~(ii), sequentially compose $j$ copies of $\cE$ on $j$ independent network copies of $\cG_7(h,m)$ while reusing the \emph{single} catalyst register $|\tau\rangle$ of fixed dimension $L_{\mathrm{cat}}$. Since the composition of product Kraus operators on disjoint network blocks sharing a local auxiliary register at each site remains a product Kraus operator across the seven sites, the resulting $j$-step map is a trace-nonincreasing separable map on $\cG_7(h^j,m^j)\otimes\cH_{\mathrm{aux}}$ that outputs $\tilde{\sigma}_{\mathrm{out}}^{\otimes j}\otimes|\tau\rangle\langle\tau|$ with success probability $p^j$ and conditional squared fidelity $F^j$ to $|\GHZ_{K^j}\rangle$. Tracing out the final catalyst register and applying~(i) gives $(p^j)^{1/4}F^j\le L_{\mathrm{cat}}(h^4/K)^j 2^{-j\Delta/24}$. Taking $j$-th roots and letting $j\to\infty$ removes $L_{\mathrm{cat}}$.
+\end{proof}
+
+\subsection{Sharpened finite-block bound for \texorpdfstring{$0<\Delta\le 6$}{0 < Delta <= 6}}\label{sec:converse-finite}
+
+The asymptotic bound~\eqref{eq:thm1-main} holds at every finite block length, yielding $F_{\SEP}^*(16)\le 2^{-1/24}$ at $b=1,w=2$. Replacing the terminal truncation of~\cite[Theorem~18]{Nilsson2026} by the three-lines interpolation of Section~\ref{sec:converse-interp} and optimizing a linear polynomial filter sharpens this to $2^{-1/12}$ whenever $0<\Delta\le 6$, proving Theorem~\ref{thm:main-converse}(d).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-converse}(d)]
+Recall from~\cite[Section~8.5]{Nilsson2026} the two-cut spectral operator for any locally isometrically embedded $\Gamma=K^{-1/2}\sum_{i=0}^{K-1}|A_i\rangle_{XY}|B_i\rangle_{UE}|C_i\rangle_{FV}$ ($K\le M$): setting $P_j:=B_jB_j^*$ and $Q_j:=C_j^*C_j$, we have $T:=(K/D)\rho_W^\Gamma=D^{-1}\sum_j P_j\otimes Q_j^{\mathsf{T}}$ with $0\le T\le I$. In the crossing flattening $\cM_L(\Gamma)=K^{-1/2}\sum_i A_i\otimes B_i\otimes C_i$, the induced map $Z\mapsto D^{-1}\sum_j(I\otimes P_j\otimes I)Z(I\otimes I\otimes Q_j)$ contracts operator norm (by block Cauchy--Schwarz using $\sum_j P_j^2,\sum_j Q_j^2\le DI$), and the first application factors as $D\sqrt{K}\,\cM_L(T\Gamma)=\sum_{i,j}U_{ij}V_{ij}$ with
+\[
+  U_{ij} = A_i\otimes\sqrt{P_j}\otimes C_i\sqrt{Q_j}, \qquad
+  V_{ij} = I\otimes\sqrt{P_j}\,B_i\otimes\sqrt{Q_j}.
+\]
+Because $\sum_i C_i Z C_i^*\le(\tr Z)I$ for every $Z\ge 0$ (completing $\{C_i\}$ to an orthonormal basis and testing in matrix units), we have $\sum_{i,j}U_{ij}U_{ij}^*\le DI$ and $\sum_{i,j}V_{ij}^*V_{ij}\le DI$, whence $\|\cM_L(T^j\Gamma)\|_\infty\le K^{-1/2}$ for every integer $j\ge 1$.
+
+Now let $\phi$ be any unit six-port vector with $\rank_W\phi\le D$ and $\rank_L\phi\le\chi$, and let $g(x)=1+\sum_{j\ge 1}c_j x^j$ be any real polynomial. Projecting onto the rank-$D$ support of $\phi$ on $W$ bounds $|\langle\phi,g(T)\Gamma\rangle|\le\sqrt{\xi}\max_{0\le x\le 1}\sqrt{x}|g(x)|$, while pairing $(1-g(T))\Gamma$ with $\cM_L(\phi)$ (which has $\|\cM_L(\phi)\|_1\le\sqrt{\chi}$) bounds $|\langle\phi,(1-g(T))\Gamma\rangle|\le\sqrt{\chi/K}\sum_{j\ge 1}|c_j|=\sqrt{\xi}\,r\sum_{j\ge 1}|c_j|$ with $r=\sqrt{\chi/M}=2^{-\Delta/2}$.
+\begin{itemize}
+  \item For the linear polynomial $g(x)=1-cx$ with $c=\min\{4/3,\,1/(3r^{2/3})\}\in[1/3,4/3]$, checking $x\in\{0,1\}$ and the stationary point $x=1/(3c)$ yields $\max_{x\in[0,1]}\sqrt{x}|1-cx|=2/(3\sqrt{3c})$. Adding $cr$ gives $r^{1/3}$ when $r\ge 1/8$ (i.e., $0\le\Delta\le 6$) and $(1+4r)/3$ when $r<1/8$.
+  \item For Nilsson's trigonometric polynomial $g(x)=(2t+1)^{-1}\sum_{j=0}^t(-1)^j\binom{2t+1}{2j+1}x^j(1-x)^{t-j}$ ($t=\lfloor\Delta/6\rfloor$), substituting $x=\sin^2\theta$ gives $\sqrt{x}|g(x)|\le 1/(2t+1)$ and expanding binomials gives $\sum_{j\ge 1}|c_j|\le 8^t/(2t+1)\le r^{-1}/(2t+1)$, yielding $2/(2t+1)$.
+\end{itemize}
+Thus $|\langle\phi,\Gamma\rangle|\le\sqrt{\xi}\,U$ for locally isometrically embedded $\Gamma$, and the same bound extends to products of local contractions by expressing every singular value in $[0,1]$ as a convex combination of $\pm 1$.
+
+Finally, refine any trace-nonincreasing separable map on $\cG_7(h,m)$ using comparison input $\rho^{(3)}$ (keeping the internal four-cycle intact, replacing only the six outer pairs by maximally mixed halves), writing $\psi_z=\sqrt{u_z}(G_{A,z}\otimes G_{B,z}\otimes G_{C,z})\phi_z$ with unit $\phi_z$, $\|G_{j,z}\|_2^2=M$, $\sum_z u_z\le 1$, and $\sum_z\|\psi_z\|_2^2\le p$. Applying the exact same Hadamard three-lines interpolation on $0\le\RePart\zeta\le 4/3$ as in Section~\ref{sec:converse-interp} gives $\sqrt{pF}\le(\sqrt{\xi}\,U)^{1/4}(\sqrt{p\xi})^{3/4}$, hence $p^{1/4}F\le\xi\sqrt{U}$. At $0<\Delta\le 6$, $K=M$, and $p=1$ ($\xi=1$, $r\ge 1/8$), $U\le r^{1/3}=2^{-\Delta/6}$, yielding $F\le 2^{-\Delta/12}$.
+\end{proof}
+
+\subsection{Optimality barriers within the framework and pointwise ISCC}\label{sec:converse-remarks}
+
+\begin{remark}[Comparison with the symmetric two-sided $L$-cut and sharpness barriers]\label{rem:optimality}
+If in Step~1 of Lemma~\ref{lem:avg-iso} one symmetrically truncates \emph{both} $R$ and $S$ at $L=2^{\Delta/14}$ (with $q_R=q_S=L^2$, $s=L^{-1}$), one avoids $\rho^{(4)}$ entirely and obtains the pointwise estimate
+\begin{equation}\label{eq:pointwise-2sided}
+  \frac{|\langle\Gamma_z,\Phi_z\rangle|}{\sqrt{\xi}}
+  \;\le\; \frac{2\|\Phi_z\|_2}{L} + \left(\frac{2L}{q}+2s\right)a_z + 2^{-\Delta/2}\frac{q^2}{s^2}
+\end{equation}
+($q=\sqrt{h}\tau$), which averages via $\sum_z v_z\le 1$, $\sum_z v_z a_z^2\le 1$, $\sum_z v_z\|\Phi_z\|_2^2\le 1$ to $7\sqrt{\xi}\,2^{-\Delta/14}$ and interpolates to $p^{1/4}F\le (h^4/K)2^{-\Delta/28}$ ($C_{\GHZ}^{\SEP}\le 111/28$). Three heuristic barriers within this comparison-input and interpolation architecture explain why the exponent $1/24$ is natural for the present scheme (without ruling out genuinely different proof methods):
+\begin{enumerate}
+  \item \emph{Homogeneity barrier across $k\in\{0,1,2\}$ uncut helpers:} Leaving $k$ of the two helpers $\{R,S\}$ uncut yields pointwise exponent $\Delta/(2(7-k))$ and total homogeneity degree $6/(7-k)$ in the normalized variables $(\|\Phi_z\|_2,a_z,b_z,c_z)$ (where $b_z:=h^{-3/2}\|\sum_g R J\|_2$). At $k=0$ (two-sided cut), degree $6/7<1$ wastes a $1/7$ slack on the constant term $1$, giving $1/14\to 1/28$. At $k=1$ (our one-sided cut), degree $6/6=1$ matches the exact $L^2(v)$ scaling with zero slack, giving $1/12\to 1/24$. At $k=2$ (both uncut), degree $6/5>1$ diverges on low-weight branches in $L^2(v)$ and cannot stand alone; balancing $k=0$ and $k=2$ via H\"older at $\lambda=7/12$ recovers degree~$1$ and exponent $\frac{7}{12}\cdot\frac{1}{14}+\frac{5}{12}\cdot\frac{1}{10}=\frac{1}{12}\to\frac{1}{24}$.
+  \item \emph{Uniqueness of $\RePart\zeta=\beta=4/3$:} On rank-$1$ terminal maps ($\lambda_{A,1}=\lambda_{B,1}=\lambda_{C,1}=\sqrt{M}$) aligned with $|\GHZ_K\rangle$, the modified target squared norm at $\RePart\zeta=\beta$ is $K^{-1}M^{3(\beta-1)}=\xi M^{3\beta-4}$. Any $\beta>4/3$ increases the $M$-exponent to $4-4/\beta>1$, violating the rate-$4$ benchmark; any $\beta<4/3$ strictly lowers $1-1/\beta<1/4$ while flat full-rank maps ($\lambda_{j,r}=\sqrt{M/K}$) still have squared norm $\xi^{3\beta-3}=1$ at $K=M$.
+  \item \emph{Optimality of Schatten $p=\infty$ in Step~5:} Replacing $\|N_i^0\|_\infty\|D_i\|_1\|E_i\|_1$ by Schatten-$p$ H\"older interpolation $\|N_i^0\|_p\le\tau^{2(1-2/p)}\|N_i^0\|_2^{2/p}$ with $\theta:=1-2/p\in[0,1]$ yields (at $w=2b$ in the symmetric scheme) amplitude decay exponent $\alpha(\theta)=(\frac{3}{2}\theta-1)/(1+6\theta)$, whose derivative $\alpha'(\theta)=\frac{15/2}{(1+6\theta)^2}>0$ is strictly positive on $[0,1]$, uniquely maximized at $\theta=1$ ($p=\infty$).
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[Pointwise isometric overlap and small-norm branches]\label{rem:iscc}
+For a single physical four-cycle tensor $\Phi$ with unit normalization $\phi:=\Phi/\|\Phi\|_2$ and an isometrically embedded $\Gamma$ ($K\le M$), note that $\|\Phi\|_2>0$ forces $a_z>0$ (since $N^{RS}=0\implies\Phi=0$). Setting $A_0:=a_z/\|\Phi\|_2>0$, $B_0:=1/\|\Phi\|_2>0$, and $u:=(2^{-\Delta/2}A_0^4 B_0)^{1/7}>0$, choosing $L=1/u>0$ (valid for all $L>0$), $q=A_0/u^2$, and $s=u/A_0$ in~\eqref{eq:pointwise-2sided} and removing the factor $7$ by tensor powers gives the exact multiplicative pointwise estimate
+\begin{equation}\label{eq:pointwise-iscc}
+  |\langle\Gamma,\phi\rangle| \;\le\; \sqrt{\xi}\,2^{-\Delta/14}\,(A_0^4 B_0)^{1/7}.
+\end{equation}
+Thus a single-branch physical counterexample to exponential decay of unfiltered isometric overlap at $w=2b$ ($\xi=2^{o(b)}$, $|\langle\Gamma,\phi\rangle|=2^{-o(b)}$) must satisfy $a_z^4/\|\Phi\|_2^5\ge 2^{b/2-o(b)}$ in \emph{every} four-helper realization. In the subclass where $R$ and $S$ are isometries on their inner inputs, contracting against their adjoints yields $a_z=\|\Phi\|_2=1$ and eliminates the first term of~\eqref{eq:pointwise-2sided} at $L=1$; optimizing $q=2^{\Delta/10}$ and $s=1/q$ and taking tensor powers sharpens the single-branch bound to $|\langle\Gamma,\phi\rangle|\le\sqrt{\xi}\,2^{-\Delta/10}$. On the other hand, $A_0$ and $B_0$ can diverge on post-selected branches: taking $R,S$ supported only on entry $(0,0,0,0)$ with value $h$ and $J$ outputting $|0,0\rangle$ with inner bra $h(\varepsilon\langle 0,0|+\sqrt{1-\varepsilon^2}\langle 1,0|)$ ($h\ge 2,0<\varepsilon<1$) has $\rank(J^\times)=1$, $a_z=\sqrt{h}$, and $\|\Phi\|_2=h^{3/2}\varepsilon$ arbitrarily small (though the unit tensor $\phi$ is a product state of overlap at most $1/\sqrt{K}$ with $\Gamma$).
+\end{remark}
+
+% ============================================================================
+\section{Arbitrary-public-effect decoding and direct CKA strong converse}\label{sec:decoding}
+% ============================================================================
+
+In this section we prove Theorem~\ref{thm:decoding}. Fix $G_7(b,w)$ with $0\le w\le 3b$ and put $c_b:=4b-\Delta/24$. Consider any finite-alphabet measurement scheme whose public transcript $t\in\mathcal{T}$ and terminal outputs $(j,\hat{j}_B,\hat{j}_C)$ correspond to product positive effects
+\[
+  E_{t;j,\hat{j}_B,\hat{j}_C}
+  = E^{(A)}_{t,j}\otimes E^{(B)}_{t,\hat{j}_B}\otimes E^{(C)}_{t,\hat{j}_C}
+    \otimes E^{(r)}_t\otimes E^{(s)}_t\otimes E^{(q)}_t\otimes E^{(p)}_t
+\]
+with $\sum_{t,j,\hat{j}_B,\hat{j}_C}E_{t;j,\hat{j}_B,\hat{j}_C}\le I$. Every public-discussion $\LOCC$ protocol has this form because conditioning on the public transcript leaves independent local sums over compatible private histories~\cite[Section~3]{Nilsson2026}, and absorbing arbitrary helper refinements into $T$ preserves the factorization. By padding zero effects if necessary, we take a common finite output alphabet $[K]$ at all three terminals.
+
+\subsection{Agreement-probability bound via seven-site Gaussian erasure}\label{sec:decoding-agree}
+
+We first prove~\eqref{eq:thm2-agree}, where $p_{t,j}:=\langle\Psi_{\mathrm{in}}|E_{t;j,j,j}|\Psi_{\mathrm{in}}\rangle$. If $p_{t,j}=0$ for all $(t,j)$, then~\eqref{eq:thm2-agree} is trivial; assume otherwise.
+
+For each transcript $t$, adapting the coherent-dilation template of~\cite[Theorem~6]{Nilsson2026} and~\cite[Lemma~3]{Sun2026}, dilate the local effects coherently into product maps
+\[
+  V^{(A)}_t := \sum_{j=0}^{K-1}|j\rangle\otimes\sqrt{E^{(A)}_{t,j}}, \quad
+  V^{(B)}_t := \sum_{j=0}^{K-1}|j\rangle\otimes\sqrt{E^{(B)}_{t,j}}, \quad
+  V^{(C)}_t := \sum_{j=0}^{K-1}|j\rangle\otimes\sqrt{E^{(C)}_{t,j}},
+\]
+and $V^{(v)}_t:=\sqrt{E^{(v)}_t}$ at each helper $v\in\{r,s,q,p\}$, writing $V_t:=\bigotimes_{v\in V}V^{(v)}_t$. By orthogonality of the output labels $|j\rangle$,
+\[
+  \sum_t V_t^* V_t
+  = \sum_{t,j,\hat{j}_B,\hat{j}_C} E_{t;j,\hat{j}_B,\hat{j}_C}
+  \;\le\; I.
+\]
+Acting on $|\Psi_{\mathrm{in}}\rangle$ for fixed $t$, the component of $V_t|\Psi_{\mathrm{in}}\rangle$ on the unanimous label triple $|j,j,j\rangle_{ABC}$ has the form $|j,j,j\rangle\otimes|\eta_{t,j}\rangle$, where $|\eta_{t,j}\rangle$ is a vector on the seven residual input registers with squared norm
+\[
+  \|\eta_{t,j}\|_2^2 = \langle\Psi_{\mathrm{in}}|E_{t;j,j,j}|\Psi_{\mathrm{in}}\rangle = p_{t,j}.
+\]
+
+Now erase all seven residual registers by contracting each site $v\in V$ with an independent standard complex Gaussian row vector $g_v\in\CC^{d_v}$ (independent $\mathcal{CN}(0,1)$ coordinates, density $\pi^{-d_v}e^{-\|g_v\|_2^2}$, second moment $\EE[g_v^*g_v]=I_{d_v}$), using the \emph{same} bra $g_v$ across all labels $j$ at site $v$. Write $g:=\bigotimes_{v\in V}g_v$. Conditional on $(t,g)$, apply the local diagonal phase unitary
+\[
+  U_{t,g} := \sum_{j=0}^{K-1} e^{-\iu\arg(g\eta_{t,j})}\,|j\rangle\langle j|_A
+\]
+at terminal $A$ (with $\arg(0):=0$). Each resulting Kraus operator $K_{t,g}:=(U_{t,g}\otimes I_{BC})(I_{ABC}\otimes g)V_t$ is a product across the seven sites, and averaging over $g$ preserves the trace-nonincreasing condition:
+\[
+  \sum_t \EE_g\bigl[K_{t,g}^* K_{t,g}\bigr]
+  = \sum_t V_t^*\bigl(I_{ABC}\otimes \EE_g[g^*g]\bigr)V_t
+  = \sum_t V_t^* V_t \;\le\; I.
+\]
+Moreover, the averaged Choi operator $J(\cE):=\sum_t\EE_g[|\operatorname{vec} K_{t,g}\rangle\langle\operatorname{vec} K_{t,g}|]$ has finite trace at most $\dim\cH_{\mathrm{in}}$ and lies in the closed convex cone generated by the compact set of unit pure product projectors across the seven sites; by Carath\'eodory's theorem, $\cE$ admits an exact finite product-Kraus decomposition with identical output state $\cE(\Psi_{\mathrm{in}})$, success probability $p>0$, and target overlap $pF$.
+
+Computing the target weight $pF=\langle\GHZ_K|\cE(\Psi_{\mathrm{in}})|\GHZ_K\rangle$ directly gives
+\begin{equation}\label{eq:gauss-pF}
+  pF = \frac{1}{K}\sum_t \EE_g\!\left(\sum_{j=0}^{K-1} |g\eta_{t,j}|\right)^2
+  = \frac{1}{K}\sum_t\sum_{j,j'=0}^{K-1} \EE_g\bigl[|g\eta_{t,j}|\,|g\eta_{t,j'}|\bigr].
+\end{equation}
+
+\begin{lemma}[Seven-site Gaussian erasure lower bound]\label{lem:gauss-erasure}
+For any two vectors $u,v$ in the seven-site residual space $\bigotimes_{v\in V}\CC^{d_v}$ (possibly entangled across the seven sites),
+\begin{equation}\label{eq:gauss-8-7}
+  \EE_g\bigl[|gu|\,|gv|\bigr] \;\ge\; 8^{-7}\,\|u\|_2\,\|v\|_2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We proceed one site at a time by induction on the number of sites $s\in\{1,\dots,7\}$. By homogeneity, assume $\|u\|_2=\|v\|_2=1$ (if either vector is zero,~\eqref{eq:gauss-8-7} is trivial). Contract the first site with $g_1\sim\mathcal{CN}(0,I_{d_1})$, leaving the remaining systems $\mathcal{K}$ open. The squared remaining norm is $\|(g_1\otimes I_{\mathcal{K}})u\|_2^2=g_1\rho_u g_1^*$, where $\rho_u:=\tr_{\mathcal{K}}(|u\rangle\langle u|)=\sum_a \lambda_a|\phi_a\rangle\langle\phi_a|$ is a density matrix; similarly $\|(g_1\otimes I_{\mathcal{K}})v\|_2^2=g_1\rho_v g_1^*$ with $\rho_v=\sum_b\mu_b|\psi_b\rangle\langle\psi_b|$. By concavity of $x\mapsto\sqrt{x}$,
+\[
+  \EE_{g_1}\bigl[\|(g_1\otimes I_{\mathcal{K}})u\|_2\,\|(g_1\otimes I_{\mathcal{K}})v\|_2\bigr]
+  \ge \sum_{a,b}\lambda_a\mu_b\,\EE_{g_1}\bigl[|g_1\phi_a|\,|g_1\psi_b|\bigr].
+\]
+For any two unit vectors $|\phi\rangle,|\psi\rangle\in\CC^{d_1}$, both $Z_1:=g_1\phi$ and $Z_2:=g_1\psi$ are standard complex Gaussians $\mathcal{CN}(0,1)$, so $|Z_1|^2$ and $|Z_2|^2$ each follow the unit-mean exponential distribution $\mathrm{Exp}(1)$ (by integrating $\pi^{-1}e^{-|z|^2}$ in polar coordinates). Without requiring independence between $Z_1$ and $Z_2$, the union bound gives
+\[
+  \PP\bigl(|Z_1|^2 < 1/4\text{ or }|Z_2|^2 < 1/4\bigr)
+  \le 2\bigl(1 - e^{-1/4}\bigr) < \frac{1}{2}.
+\]
+On the complementary event of probability exceeding $1/2$, we have $|Z_1|\,|Z_2|\ge 1/4$, so $\EE_{g_1}[|Z_1|\,|Z_2|]\ge 1/8$. Conditioning on $g_1$ and applying the inductive hypothesis to the remaining $s-1$ sites (rescaled by their norms) yields $8^{-s}$, proving~\eqref{eq:gauss-8-7} at $s=7$.
+\end{proof}
+
+Substituting~\eqref{eq:gauss-8-7} into~\eqref{eq:gauss-pF} and applying Theorem~\ref{thm:main-converse}(a) (using $pF\le p^{1/4}F$, since $p\le 1$) cancels $K$ identically (valid for arbitrary $K$, including $K\gg M$):
+\[
+  \frac{8^{-7}}{K}\sum_t\left(\sum_j\sqrt{p_{t,j}}\right)^2
+  \;\le\; pF \;\le\; p^{1/4}F \;\le\; \frac{2^{c_b}}{K}
+  \implies
+  \sum_t\left(\sum_j\sqrt{p_{t,j}}\right)^2 \;\le\; 8^7\,2^{c_b}.
+\]
+To eliminate $8^7$, apply the exact same construction anew to $n$ independent parallel copies of the \emph{classical product effects} on $G_7(nb,nw)$, using a single grouped Gaussian bra per site. The left-hand side is strictly multiplicative under independent copies, $c_{nb}=n c_b$, and $8^7$ remains independent of $n$. Taking $n$-th roots and letting $n\to\infty$ proves~\eqref{eq:thm2-agree}.
+
+\subsection{Observed mutual information and direct CKA strong converse}\label{sec:decoding-info}
+
+We now prove Theorem~\ref{thm:decoding}(b) and~(c). Assume first that the product effects sum to the identity on the input, so $(T,J,\widehat{J}_B,\widehat{J}_C)$ has a well-defined joint probability distribution.
+
+\begin{proof}[Proof of Theorem~\ref{thm:decoding}(b)]
+We first prove the bound for the minimum of the two conditional mutual informations:
+\begin{equation}\label{eq:min-mi}
+  \min\bigl\{I(J:\widehat{J}_B\mid T),\; I(J:\widehat{J}_C\mid T)\bigr\} \;\le\; c_b.
+\end{equation}
+Set $H:=H(J\mid T)$ and $H_*:=\max\{H(J\mid\widehat{J}_B,T),\,H(J\mid\widehat{J}_C,T)\}$, so the left-hand side of~\eqref{eq:min-mi} is $H-H_*$. Fix $\varepsilon>0$, take $n$ independent copies of the protocol on $G_7(nb,nw)$, and set $N:=\lceil 2^{n(H_*+2\varepsilon)}\rceil$. Independently assign each string $j\in\mathcal{J}^n$ to a uniformly random bin $B(j)\in\{1,\dots,N\}$. Upon observing $J^n$ and $T^n$, terminal $A$ announces the bin $a=B(J^n)$. Given $(T^n,a)$ and its own observation $\widehat{J}_B^n$, decoder $B$ forms the typical list
+\[
+  \cL_B(T^n,\widehat{J}_B^n) := \bigl\{j\in\mathcal{J}^n : \PP(J^n=j\mid\widehat{J}_B^n,T^n)\ge 2^{-n(H_*+\varepsilon)}\bigr\}
+\]
+and outputs the unique $j\in\cL_B$ with $B(j)=a$ (or a default symbol if none or more than one exists); decoder $C$ acts symmetrically using $\cL_C(T^n,\widehat{J}_C^n)$.
+
+Because the conditional surprisal $-\log\PP(J\mid\widehat{J}_B,T)$ is bounded on finite alphabets and has mean $H(J\mid\widehat{J}_B,T)\le H_*$, the weak law of large numbers implies $\PP(J^n\in\cL_B\cap\cL_C)=1-o(1)$ as $n\to\infty$. Moreover, $|\cL_B|,|\cL_C|\le 2^{n(H_*+\varepsilon)}$ identically. For any realization of $(T^n,J^n,\widehat{J}_B^n,\widehat{J}_C^n)$, each competing string $j'\ne J^n$ in $\cL_B\cup\cL_C$ lands in bin $B(J^n)$ with probability $1/N\le 2^{-n(H_*+2\varepsilon)}$, so by the union bound the expected probability (over the random binning) of a bin collision at either decoder is at most $2\cdot 2^{n(H_*+\varepsilon)}/N\le 2\cdot 2^{-n\varepsilon}$. Fix a deterministic binning $B:\mathcal{J}^n\to\{1,\dots,N\}$ whose bin-collision probability is at most $2\cdot 2^{-n\varepsilon}$; combining this with the atypical-list probability $o(1)$ yields a joint probability of unanimous agreement on $J^n$ equal to $1-o(1)$.
+
+Check that augmenting the public transcript to $(t,a)$ preserves the product-effect hypothesis of Theorem~\ref{thm:decoding}(a): at fixed $(t,a)$, terminal $A$'s effect for output $j$ is $\one[B(j)=a]E^{(A)}_{t,j}$, while decoder $B$'s effect for output $\hat{j}_B$ is $\sum_{y_B:f_B(t,a,y_B)=\hat{j}_B}E^{(B)}_{t,y_B}$ (and similarly at $C$). Summing over $\hat{j}_B,\hat{j}_C$ collapses $B$'s and $C$'s effects back to $\sum_{y_B}E^{(B)}_{t,y_B}$ and $\sum_{y_C}E^{(C)}_{t,y_C}$ independent of $a$, and then summing over $a$ recovers $\sum_a\one[B(j)=a]E^{(A)}_{t,j}=E^{(A)}_{t,j}$, so the total sum over all $(t,a,j,\hat{j}_B,\hat{j}_C)$ equals the original sum ($\le I$).
+
+Write $d_{t,a,j}$ for the joint probability of transcript $t=T^n$, bin $a$, and unanimous agreement on string $j$, and restrict to the typical set $\mathcal{G}:=\{(t,j):\PP(J^n=j\mid T^n=t)\le 2^{-n(H-\varepsilon)}\}$. By the weak law of large numbers for $-\log\PP(J\mid T)$, the retained unanimous mass obeys $\sum_{(t,j)\in\mathcal{G}}\sum_a d_{t,a,j}=1-o(1)$. On $(t,j)\in\mathcal{G}$, we have $d_{t,a,j}\le \PP(T^n=t)2^{-n(H-\varepsilon)}$. Applying Cauchy--Schwarz over $(t,a)$ and then~\eqref{eq:thm2-agree} on $G_7(nb,nw)$ gives
+\begin{align*}
+  1 - o(1)
+  &\le \sum_{t,a}\sum_{j:(t,j)\in\mathcal{G}}\sqrt{\PP(T^n=t)\,2^{-n(H-\varepsilon)}}\,\sqrt{d_{t,a,j}} \\
+  &\le \left(\sum_{t,a}\PP(T^n=t)\,2^{-n(H-\varepsilon)}\right)^{1/2}
+       \left(\sum_{t,a}\left(\sum_j\sqrt{d_{t,a,j}}\right)^2\right)^{1/2} \\
+  &\le \bigl(N\,2^{-n(H-\varepsilon)}\,2^{n c_b}\bigr)^{1/2}.
+\end{align*}
+Taking logarithms, dividing by $n$, letting $n\to\infty$, and then sending $\varepsilon\downarrow 0$ yields $H-H_*\le c_b$, proving~\eqref{eq:min-mi}.
+
+Finally, to upgrade~\eqref{eq:min-mi} from the minimum to the average $R_{\mathrm{obs}}$, note that the vertex permutation
+\[
+  (A,B,C,r,s,q,p) \;\longmapsto\; (A,C,B,s,r,p,q)
+\]
+is an exact automorphism of $G_7(b,w)$ that fixes $A$ and exchanges $B$ with $C$. Take two independent copies of $G_7(b,w)$ (forming $G_7(2b,2w)$), run the original protocol on copy~1, and run the mirrored protocol (with $B$ and $C$ interchanged) on copy~2, outputting the pair of labels at $A$ and the pair of observations at each of $B$ and $C$. By independence of the two copies, both conditional mutual informations on $G_7(2b,2w)$ equal $I(J:\widehat{J}_B\mid T)+I(J:\widehat{J}_C\mid T)$. Applying~\eqref{eq:min-mi} on $G_7(2b,2w)$ gives $I(J:\widehat{J}_B\mid T)+I(J:\widehat{J}_C\mid T)\le c_{2b}=2c_b$, establishing~\eqref{eq:thm2-robs}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:decoding}(c)]
+Let $p_T(t):=\PP(T=t)$ and let $p_{t,j}$ be the joint probability of transcript $t$ and unanimous key $(j,j,j)$. By definition of total variation distance $\epsilon$ between the actual law of $(T,J,\widehat{J}_B,\widehat{J}_C)$ and the ideal unanimous uniform key law $p_T(t)/K$ on diagonal triples $(j,j,j)$,
+\[
+  \sum_{t,j}\min\!\left\{p_{t,j},\,\frac{p_T(t)}{K}\right\} \;\ge\; 1 - \epsilon.
+\]
+Using $\min\{x,y\}\le\sqrt{xy}$, Cauchy--Schwarz over $t$, and~\eqref{eq:thm2-agree} gives
+\[
+  1 - \epsilon
+  \le \sum_t \sqrt{\frac{p_T(t)}{K}}\sum_j\sqrt{p_{t,j}}
+  \le \left(\sum_t\frac{p_T(t)}{K}\right)^{1/2}
+      \left(\sum_t\left(\sum_j\sqrt{p_{t,j}}\right)^2\right)^{1/2}
+  \le \sqrt{\frac{2^{c_b}}{K}}.
+\]
+Squaring yields $K(1-\epsilon)^2\le 2^{c_b}$, proving~\eqref{eq:thm2-cka}. Note that this establishes the strong converse $C_{\CKA}\le 95/24$ directly for such deterministic public-transcript product-effect protocols, independently of~\cite[Theorem~6]{Nilsson2026}.
+\end{proof}
+
+% ============================================================================
+\section{Exact capacities in two restricted models}\label{sec:restricted}
+% ============================================================================
+
+This section proves Theorem~\ref{thm:restricted}. Throughout, $D=2^{2b}$, $d=\log D=2b$, $M=D^2$, $\chi=2^{b+w}$, $P=UF$, $Q=EV$, $W=UV$, $L=XP$, and $L^c=YQ$. All von Neumann entropies $S(\cdot)$ and relative entropies $D_{\mathrm{rel}}(\cdot\Vert\cdot)$ use base-two logarithms.
+
+\subsection{Crossing entropy inequalities for ensembles}\label{sec:restricted-entropy}
+
+We first prove the isometric two-cut converse (Theorem~\ref{thm:restricted}(a), upper bound) and then establish a general crossing inequality that requires neither small error nor isometric restriction at terminal $A$.
+
+\begin{lemma}[Isometric crossing entropy bound]\label{lem:iso-crossing}
+Let $\Gamma=K^{-1/2}\sum_{i=0}^{K-1}|a_i\rangle_{XY}|b_i\rangle_{UE}|c_i\rangle_{FV}$ be a locally isometrically embedded $\GHZ_K$ state with orthonormal families $\{a_i\}$, $\{b_i\}$, $\{c_i\}$, and put $k:=\log K$. Then the von Neumann entropies of $\Gamma$ satisfy
+\begin{equation}\label{eq:iso-crossing}
+  S(XP) \;\ge\; k + S(U) + S(V) - 2S(W) \;\ge\; 3k - 2d - 2S(W).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Dephase terminal $A$ in the orthonormal basis $\{a_i\}$ and denote the resulting state by $\bar{\rho}$. Because the joint state $\Gamma$ is pure and $AP=XYUF$ is complementary to $Q=EV$, we have $S(AP)=S(Q)$, whereas $\bar{\rho}_{AP}=K^{-1}\sum_i|a_i\rangle\langle a_i|\otimes\rho^{(i)}_U\otimes\rho^{(i)}_F$ has block-diagonal logarithm and entropy $k+s_B+s_C$, where $s_B:=K^{-1}\sum_i S(U)_{b_i}$ and $s_C:=K^{-1}\sum_i S(F)_{c_i}$ denote the mean single-port entropies of the pure states $b_i,c_i$. Hence $D_{\mathrm{rel}}(\rho_{AP}\Vert\bar{\rho}_{AP})=k+s_B+s_C-S(Q)$.
+
+By data processing under partial trace over $Y$, we have $D_{\mathrm{rel}}(\rho_{XP}\Vert\bar{\rho}_{XP})\le k+s_B+s_C-S(Q)$. Moreover, $\bar{\rho}_{XP}=K^{-1}\sum_i\rho^{(i)}_X\otimes\rho^{(i)}_P\le I_X\otimes\rho_P$ because each conditional density matrix satisfies $\rho^{(i)}_X\le I_X$. By operator monotonicity of the logarithm (handling zero eigenvalues by positive regularization $\bar{\rho}_{XP}+\delta I$ and sending $\delta\downarrow 0$),
+\[
+  S(P) - S(XP)
+  = D_{\mathrm{rel}}(\rho_{XP}\Vert I_X\otimes\rho_P)
+  \le D_{\mathrm{rel}}(\rho_{XP}\Vert\bar{\rho}_{XP})
+  \le k + s_B + s_C - S(Q).
+\]
+Next, because $\{c_i\}$ is orthonormal on $FV$, the reduced state on $UFV$ is unitarily equivalent to $K^{-1}\sum_i\rho^{(i)}_U\otimes|i\rangle\langle i|_{FV}$, giving $S(UFV)=k+s_B$. Strong subadditivity $S(V\mid UF)\le S(V\mid U)=S(W)-S(U)$ therefore gives $S(P)=S(UFV)-S(V\mid UF)\ge k+s_B-S(W)+S(U)$. Symmetrically (exchanging $U,V$ and $E,F$), $S(Q)\ge k+s_C-S(W)+S(V)$. Adding these two bounds into the previous inequality gives the first inequality in~\eqref{eq:iso-crossing}. Finally, since $\rho_{UE}$ has entropy $k$ and port $E$ has dimension $D$, subadditivity gives $S(U)\ge S(UE)-S(E)\ge k-d$, and symmetrically $S(V)\ge k-d$, yielding the second inequality in~\eqref{eq:iso-crossing}.
+\end{proof}
+
+If a unit six-port vector $\phi$ satisfies $\rank_W\phi\le D$, $\rank_L\phi\le\chi$, and $|\langle\phi,\Gamma\rangle|^2\ge 1-\varepsilon$, then $S(W)_\phi\le d$ and $S(XP)_\phi\le\log\chi$. By the trace-distance bound $\frac{1}{2}\|\rho^\phi_I-\rho^\Gamma_I\|_1\le\sqrt{\varepsilon}$ and Fannes--Audenaert entropy continuity on $m$-port subsystems (dimension $D^m$), the entropies on $XP$ ($m=3$) and $W$ ($m=2$) differ by at most $3d\sqrt{\varepsilon}+h_2(\sqrt{\varepsilon})$ and $2d\sqrt{\varepsilon}+h_2(\sqrt{\varepsilon})$, respectively (for $\varepsilon\le 1/4$). Substituting into~\eqref{eq:iso-crossing} gives
+\[
+  3k \;\le\; 4d + \log\chi + 7d\sqrt{\varepsilon} + 3h_2(\sqrt{\varepsilon}).
+\]
+At $d=2b$ and $\log\chi=b+w$, dividing by $3b$ and letting $\varepsilon\to 0$ yields the upper bound $3+w/(3b)$ of Theorem~\ref{thm:restricted}(a) (equaling $11/3$ at $w=2b$).
+
+We now establish the general crossing inequality for arbitrary non-isometric $A$-ensembles.
+
+\begin{lemma}[Ensemble trace-norm crossing bound]\label{lem:ensemble-crossing}
+Let $Z$ be a tensor on $XY,P,Q$, flattened as a matrix $N$ across $XP|YQ$. Suppose bras $\langle a_i|$ on $XY$ produce $\langle a_i|Z\rangle=\sqrt{p_i}\,|\psi_i\rangle$ on $PQ$ with unit vectors $\|\psi_i\|_2=1$ and $\sum_i p_i=1$ (the bras need not form a measurement). Set $\rho:=\sum_i p_i|\psi_i\rangle\langle\psi_i|$, $e_P:=\sum_i p_i S(P)_{\psi_i}$, and $e_{BC}:=\sum_i p_i S(UE)_{\psi_i}$. Then:
+\begin{align}
+  S(P)_\rho + S(Q)_\rho - e_P &\;\le\; \log\!\left(\|N\|_1^2\sum_i\|a_i\|_2^2\right), \label{eq:crossing-upper}\\
+  S(P)_\rho + S(Q)_\rho - e_P &\;\ge\; 2S(B)_\rho + 2S(C)_\rho - 2d - 2S(W)_\rho - 3e_{BC}. \label{eq:crossing-lower}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+To prove~\eqref{eq:crossing-upper}, write a singular value decomposition $N=\sum_j t_j |l_j\rangle\langle\overline{r_j}|$ with singular values $t_j>0$ summing to $\|N\|_1$ and unit vectors $l_j$ on $XP$ and $r_j$ on $YQ$. Define the density matrices $\tau_P:=\|N\|_1^{-1}\sum_j t_j\tr_X(|l_j\rangle\langle l_j|)$ and $\tau_Q:=\|N\|_1^{-1}\sum_j t_j\tr_Y(|r_j\rangle\langle r_j|)$. For any bra $\langle a|$ on $XY$, any contractions $D_P$ on $P$ and $D_Q$ on $Q$, and any vector $|v\rangle$ on $PQ$ with largest Schmidt coefficient $s$ across $P|Q$, the crossing pairing satisfies
+\begin{equation}\label{eq:svd-filter}
+  \bigl|\langle a\otimes v|(I_{XY}\otimes D_P\otimes D_Q)|Z\rangle\bigr|^2
+  \;\le\; \|a\|_2^2\,s^2\,\|N\|_1^2\,\tr(D_P\tau_P D_P^*)\,\tr(D_Q\tau_Q D_Q^*).
+\end{equation}
+Indeed, $|a\otimes v\rangle$ has largest Schmidt coefficient at most $\|a\|_2 s$ across $XP|YQ$, so for each singular term $|\langle a\otimes v|(I\otimes D_P\otimes D_Q)|l_j\otimes r_j\rangle|\le\|a\|_2 s\|(I_X\otimes D_P)l_j\|_2\|(I_Y\otimes D_Q)r_j\|_2$; summing with weights $t_j$ and applying Cauchy--Schwarz yields~\eqref{eq:svd-filter}.
+
+Apply~\eqref{eq:svd-filter} to $n$ i.i.d.\ tensor copies drawn according to $i^n\sim p^{\otimes n}$. Write $r:=S(P)_\rho$, $s':=S(Q)_\rho$, $e:=e_P$, and fix $\eta>0$. Let $\Pi_P$ project onto the eigenspaces of $\rho_P^{\otimes n}$ with eigenvalues in $[2^{-n(r+\eta)},2^{-n(r-\eta)}]$, define $\Pi_Q$ analogously for $\rho_Q^{\otimes n}$ using $s'$, and for each string $i^n$ let $\Pi_{P,i^n},\Pi_{Q,i^n}$ project onto the conditional typical eigenspaces of $(\rho^{\psi_{i^n}}_P),(\rho^{\psi_{i^n}}_Q)$ with eigenvalues in $[2^{-n(e+\eta)},2^{-n(e-\eta)}]$ (since each $\psi_i$ is pure on $PQ$, $S(P)_{\psi_i}=S(Q)_{\psi_i}$). By the weak law of large numbers for the i.i.d.\ negative log eigenvalues, $\EE_{i^n}\|(I-\Pi_P)\psi_{i^n}\|_2^2\to 0$, $\EE_{i^n}\|(I-\Pi_Q)\psi_{i^n}\|_2^2\to 0$, $\EE_{i^n}\|(I-\Pi_{P,i^n})\psi_{i^n}\|_2^2\to 0$, and $\EE_{i^n}\|(I-\Pi_{Q,i^n})\psi_{i^n}\|_2^2\to 0$.
+
+Set $D_P:=\Pi_{P,i^n}\Pi_P$, $D_Q:=\Pi_{Q,i^n}\Pi_Q$, and $|v\rangle:=(\Pi_{P,i^n}\otimes\Pi_{Q,i^n})|\psi_{i^n}\rangle$. Notice that $|v\rangle$ has largest Schmidt coefficient at most $2^{-n(e-\eta)/2}$ across $P|Q$, and by the triangle inequality on the successive truncations (without requiring any commutation between $\Pi_P$ and $\Pi_{P,i^n}$), $\PP_{i^n}\bigl(|\langle v|(D_P\otimes D_Q)|\psi_{i^n}\rangle|\ge 1/2\bigr)\to 1$. Furthermore, since $\Pi_{P,i^n}\le 2^{n(e+\eta)}\rho^{\psi_{i^n}}_P$ and $\EE_{i^n}\rho^{\psi_{i^n}}_P=\rho_P^{\otimes n}$,
+\[
+  \EE_{i^n}[D_P^* D_P] = \Pi_P\bigl(\EE_{i^n}\Pi_{P,i^n}\bigr)\Pi_P
+  \le 2^{n(e+\eta)}\Pi_P\rho_P^{\otimes n}\Pi_P
+  \le 2^{n(e-r+2\eta)} I,
+\]
+so $\EE_{i^n}\tr(D_P\tau_P^{\otimes n}D_P^*)\le 2^{n(e-r+2\eta)}$, and similarly $\EE_{i^n}\tr(D_Q\tau_Q^{\otimes n}D_Q^*)\le 2^{n(e-s'+2\eta)}$. Also $\EE_{i^n}(\|a_{i^n}\|_2^2/p_{i^n})\le(\sum_i\|a_i\|_2^2)^n$. By Markov's inequality on these three nonnegative random variables, for all sufficiently large $n$ there exists a string $i^n$ where $|\langle v|(D_P\otimes D_Q)|\psi_{i^n}\rangle|\ge 1/2$ and each of the three factors is at most $8$ times its mean upper bound. Dividing~\eqref{eq:svd-filter} by $p_{i^n}$ at this string gives
+\[
+  \frac{1}{4} \;\le\; 8^3\left(\|N\|_1^2\sum_i\|a_i\|_2^2\right)^n 2^{n(e - r - s' + 5\eta)}.
+\]
+Taking logarithms, dividing by $n$, letting $n\to\infty$, and sending $\eta\downarrow 0$ proves~\eqref{eq:crossing-upper}.
+
+To prove~\eqref{eq:crossing-lower} (writing entropies without subscripts for $\rho$), let $I$ denote the classical register holding $i$. Since each $\psi_i$ is pure on $UEFV$, $S(U\mid FVI)=\sum_i p_i(S(UFV)_{\psi_i}-S(FV)_{\psi_i})=e_E-e_{BC}$. Conditioning decreases conditional entropy, so $S(U\mid FV)\ge e_E-e_{BC}$. Combined with strong subadditivity $S(V\mid UF)\le S(V\mid U)=S(W)-S(U)$, we obtain
+\begin{align*}
+  S(P) &= S(UFV) - S(V\mid UF) = S(C) + S(U\mid FV) - S(V\mid UF) \\
+       &\ge S(C) + e_E - e_{BC} - S(W) + S(U).
+\end{align*}
+Symmetrically, $S(Q)\ge S(B)+e_F-e_{BC}-S(W)+S(V)$. Finally, subadditivity gives $e_P\le e_U+e_F$, while purity of $\psi_i$ gives $e_U\le e_{UE}+e_E=e_{BC}+e_E$, so $e_P\le e_{BC}+e_E+e_F$. Moreover $S(U)+S(V)\ge S(B)+S(C)-S(E)-S(F)\ge S(B)+S(C)-2d$. Adding the bounds on $S(P)$ and $S(Q)$ and subtracting $e_P$ yields~\eqref{eq:crossing-lower}.
+\end{proof}
+
+\subsection{Public protocols, balanced helper refinement, and operator Schmidt rank}\label{sec:restricted-public}
+
+We now prove Theorem~\ref{thm:restricted}(b), upper bound. Consider a public $\LOCC$ key (or $\GHZ$) protocol on $G_7(b,w)$ where terminal $A$ outputs key $J$ and $B,C$ output estimates $\widehat{J}_B,\widehat{J}_C$. Conditional on a public transcript $t$, the overall effects factor across the seven sites~\cite[Section~3]{Nilsson2026}. Summing over the private outputs of $B$ and $C$ yields positive public-transcript effects $E_B(t),E_C(t)$ on $UE$ and $FV$. Refine the four helper effects into bras and refine $A$'s effects for each output into bras $\langle a_i|$. Let a record $z$ comprise the public transcript $t$ together with the four helper refinement outcomes, leaving $i$ private at $A$ (so $J$ is a function of $(z,i)$).
+
+At each record $z$, choose \emph{any} square factors $G_B,G_C$ satisfying $G_B^*G_B=E_B$ and $G_C^*G_C=E_C$; any private output POVM $\{E_{B,\hat{j}_B}\}$ summing to $E_B$ can be implemented after $G_B$ by conjugating each subeffect with the Moore--Penrose pseudoinverse of $G_B$ on $\im(G_B)$ and completing on $\im(G_B)^\perp$. Contracting the helper bras with $|\Psi_{\mathrm{in}}\rangle$ gives a six-port vector $H_z$ obeying $\rank_W H_z\le D$ and $\rank_L H_z\le\chi$. Put $Z_z:=(I_{XY}\otimes G_B\otimes G_C)H_z$. Let $p_z$ be the actual probability of record $z$, and let $u_z$ be the probability of record $z$ in the comparison experiment where only $A$'s two outer Bell bundles $XY$ are replaced by independent maximally mixed halves $I_M/M$ (completing the protocol on zero-probability histories). Then
+\[
+  p_z = \sum_i\|\langle a_i|Z_z\rangle\|_2^2, \qquad
+  u_z = \frac{\|Z_z\|_2^2}{M}\sum_i\|a_i\|_2^2, \qquad
+  \sum_z p_z = \sum_z u_z = 1.
+\]
+For every record $z$ with $p_z>0$, apply Lemma~\ref{lem:ensemble-crossing} to the rescaled tensor $Z_z/\sqrt{p_z}$ and bras $\{a_i\}$. Writing $n_z:=\|N_z\|_1^2/\|Z_z\|_2^2$ for the squared normalized trace norm in the $L|L^c$ flattening of $Z_z$,~\eqref{eq:crossing-upper} yields
+\[
+  S(P)_z + S(Q)_z - e_{P,z}
+  \le \log\!\left(\frac{\|N_z\|_1^2}{p_z}\sum_i\|a_i\|_2^2\right)
+  = \log n_z + 2d + \log\frac{u_z}{p_z}.
+\]
+Meanwhile, for the conditional ensemble on $BC$ given $z$, Holevo's bound and data processing yield $I(J:\widehat{J}_B\mid z)\le S(B)_z - e_{BC,z}$ and $I(J:\widehat{J}_C\mid z)\le S(C)_z - e_{BC,z}$. Combining both Holevo inequalities with~\eqref{eq:crossing-lower} and~\eqref{eq:crossing-upper}, and averaging over $z\sim p_z$ (noting $\EE_z\log(p_z/u_z)=D_{\mathrm{rel}}(p\Vert u)$), we obtain the unconditional estimate
+\begin{equation}\label{eq:uncond-robs}
+  4 R_{\mathrm{obs}}(Z) + \EE_z e_{BC,z} + D_{\mathrm{rel}}(p\Vert u)
+  \;\le\; 4d + \EE_z\bigl[2S(W)_z + \log n_z\bigr],
+\end{equation}
+where $R_{\mathrm{obs}}(Z):=\frac{1}{2}[I(J:\widehat{J}_B\mid Z)+I(J:\widehat{J}_C\mid Z)]$.
+
+Now let $m_B(z)$ and $m_C(z)$ be the minimum number of summands in operator Schmidt (port-product) decompositions of $G_B$ across $U|E$ and $G_C$ across $F|V$ (minimized over all square factors $G_B^*G_B=E_B$, $G_C^*G_C=E_C$). Every product term $X_U\otimes Y_E$ respects both the $W$ cut and the $L$ cut, so $\rank_W Z_z\le D m_B(z)m_C(z)$ and $n_z\le\rank_L Z_z\le\chi m_B(z)m_C(z)$. Since the $A$-bras cannot enlarge the $W$ support of $Z_z$, we have $S(W)_z\le\log(D m_B(z)m_C(z))$. Substituting into~\eqref{eq:uncond-robs} proves~\eqref{eq:thm3-oprank}:
+\[
+  4R_{\mathrm{obs}}(Z) + \EE_z e_{BC,z} + D_{\mathrm{rel}}(p\Vert u)
+  \;\le\; 6d + \log\chi + 3\EE_z\log\bigl(m_B(z)m_C(z)\bigr).
+\]
+
+To convert~\eqref{eq:thm3-oprank} into a converse on secret key and $\GHZ$ rates without leaking the key through the private helper refinements, we use a balanced Haar refinement at the four helpers.
+
+\begin{lemma}[Balanced Haar helper refinement]\label{lem:haar-refine}
+For any public transcript $t$, writing each helper's positive effect as $E^{(v)}_t=L_v^*L_v$ ($v\in\{r,s,q,p\}$) with output dimension $h_v$, refining each helper by an independent Haar-random orthonormal basis leaks at most $4$ bits of additional information about the key $J$ conditional on $t$.
+\end{lemma}
+
+\begin{proof}
+At fixed public transcript $t$, refine each helper $v$ by the continuous POVM of scaled Haar unit-vector bras $\sqrt{h_v}\langle u_v|$ after $L_v$ with product Haar reference measure $\mu$ (or equivalently average over independent Haar-random orthonormal bases with uniform base outcome). Given any terminal outcomes and $t$, let $\omega$ be the normalized conditional density matrix on the four helper output spaces, and let $f(u_r,u_s,u_q,u_p)$ be the likelihood ratio of the refinement outcomes relative to $\mu$. On one helper of dimension $h_v$, unitary invariance on the symmetric square gives the second moment
+\[
+  \int h_v^2\,|u_v\rangle\langle u_v|^{\otimes 2}\,d\mu_v(u_v)
+  = \frac{h_v}{h_v+1}\bigl(I + \SWAP\bigr)
+  \preceq 2 I,
+\]
+since $\tr(I+\SWAP)=h_v(h_v+1)$ and $\|(I+\SWAP)\|_\infty=2$. Tensoring over the four helpers and testing against $\omega^{\otimes 2}$ yields $\int f^2\,d\mu\le 2^4$. By Jensen's inequality for $\log$, $\int f\log f\,d\mu\le\log\int f^2\,d\mu\le 4$. By the relative entropy chain rule, the mutual information between $J$ and the four helper refinements given $t$ is at most $4$ bits; averaging over independent Haar bases gives a fixed deterministic basis tuple per transcript with at most $4$ bits of leakage.
+\end{proof}
+
+Hence, if a key protocol has total variation error $\epsilon\to 0$ and $\log K=O(b)$, then $H(J\mid Z)\ge\log K-o(b)-4$ by entropy continuity, while Fano's inequality bounds both conditional decoding entropies by $o(b)$, giving $R_{\mathrm{obs}}(Z)\ge\log K-o(b)$. (For a $\GHZ$ protocol with success probability $p\to 1$ and conditional squared fidelity $F\to 1$, measuring in the computational basis on successful public records $t$ and outputting a fixed default symbol on abort yields conditional trace distance at most $\sqrt{1-F_t}$ on each successful record; averaging over $t$ and using Jensen's inequality gives total variation key error $\epsilon\le (1-p)+p\sqrt{1-F}\to 0$.) Plugging $R_{\mathrm{obs}}(Z)\ge\log K-o(b)$ into~\eqref{eq:thm3-oprank} with $d=2b$ and $\log\chi=b+w$:
+\begin{enumerate}
+  \item If $E_B,E_C$ factor across their two ports, choosing product square roots gives $m_B=m_C=1$ and $\log K\le (13b+w)/4 + o(b)$ (rate $15/4$ at $w=2b$), even allowing arbitrary coherent private decoders at $B,C$, arbitrary entangled public effects at $A$, and arbitrary helper operations (and the same holds whenever $\EE_z\log(m_Bm_C)=o(b)$).
+  \item Structurally,~\eqref{eq:thm3-oprank} shows that any protocol approaching rate $4$ at $w=2b$ ($\log K=4b-o(b)$) would have to satisfy $16b-o(b)\le 15b+3\EE_z\log(m_Bm_C)$, i.e., $\EE_z\log(m_Bm_C)\ge b/3-o(b)$ (a premise now ruled out asymptotically by Theorem~\ref{thm:main-converse}(a)).
+\end{enumerate}
+
+\subsection{Matching restricted protocols}\label{sec:restricted-ach}
+
+To prove tightness of both rates in Theorem~\ref{thm:restricted}, recall that a spanning tree connecting $A,B,C$ yields one exact $\GHZ$ bit via coherent teleportation along the tree and $X$-basis erasure at helpers (with internal terminals performing a parity fusion if needed; when all terminals are leaves, only helpers broadcast and terminals act isometrically). We assemble three building blocks:
+\begin{enumerate}
+  \item \textbf{Isometric $(1,0)\to 3$ block ($b=1,w=0$):} Use the three trees with edge lists $(Ar,Cr,qr,Bq)$, $(As,Bs,ps,Cp)$, and $(Ar,Cr,rs,Bs)$. Every terminal is a leaf in all three trees (projecting unused outer halves at helpers onto fixed basis states), delivering $3$ exact $\GHZ$ bits up to local terminal isometries.
+  \item \textbf{Port-factorizing $(2,2)\to 7$ block ($b=2,w=2$):} Before splitting $H_0$ into $(p,q)$, form seven trees across the three helper pairs $(r,s)$, $(r,H_0)$, $(s,H_0)$ (whose common terminals are $A,C,B$ respectively): for each helper pair take two trees using the mutual helper edge, the two exclusive terminal incidences, and attaching the common terminal once to each helper; on $(r,s)$ add a seventh tree using both incidences of $A$ and omitting $rs$. Split $H_0$ by placing $Bq,qr$ at $q$ and $Cp,ps$ at $p$, adding one $pq$ edge whenever a tree visits both $p$ and $q$. The resulting edge loads in order $(Ar,As,Bs,Bq,Cp,Cr,rs,ps,qr,pq)$ are $(4,4,4,3,3,4,2,2,2,2)\le (4,4,4,4,4,4,2,2,2,2)$. Only terminal $A$ performs an internal-terminal fusion, so $B$ and $C$ remain leaves with purely product effects ($m_B=m_C=1$), delivering $7$ exact $\GHZ$ bits.
+  \item \textbf{Merged $(1,3)\to 4$ block ($b=1,w=3$):} Teleport the $Cp$ ($2$ qubits) and $ps$ ($1$ qubit) halves from $p$ to $q$ using the $3$ $pq$ Bell pairs, realizing the merged six-site graph. On the helper triangle $(r,s,H_0)$, apply the Bell transform at each vertex mapping incident bits $(x_{i-1},x_i)$ to $(a_i,b_i)$ with $b_i=x_i\oplus x_{i-1}$ and phase $(-1)^{a_i x_{i-1}}$~\cite[Section~2]{Nilsson2026}. The two solutions interfere constructively if and only if $\sum_i a_i=\sum_i b_i=0\pmod 2$, leaving $16$ equal-magnitude triples; coherently copying each two-bit label to the two neighboring terminals by teleportation and removing the known sign at one terminal yields $4$ exact $\GHZ$ bits with purely isometric terminal operations ($m_B=m_C=1$).
+\end{enumerate}
+
+Time-sharing $(1,0)\to 3$ with $(1,3)\to 4$ attains rate $3+w/(3b)$ for all $0\le w\le 3b$ (in particular $(3,6)\to 11$, rate $11/3$ at $w=2b$), matching Theorem~\ref{thm:restricted}(a). Time-sharing $(2,2)\to 7$ with $(1,3)\to 4$ attains rate $(13b+w)/(4b)$ for all $b\le w\le 3b$ (in particular $(4,8)\to 15$, rate $15/4$ at $w=2b$), matching Theorem~\ref{thm:restricted}(b). Notice that on $b\le w\le 3b$ the port-factorizing rate $(13b+w)/(4b)$ coincides with Nilsson's private-bit capacity $C_{\mathrm{bit}}/b=\min\{15/4,3+w/(2b)\}$ (\cite[Theorem~17]{Nilsson2026}) at both $w=b$ ($7/2$) and $w=2b$ ($15/4$), while being strictly smaller on $b<w<2b$ and strictly larger on $2b<w\le 3b$. Note also that if the crossing budget is increased to $\chi=M$, both~\eqref{eq:iso-crossing} and~\eqref{eq:thm3-oprank} immediately relax to rate~$4$, as required by the merged six-site graph.
+
+% ============================================================================
+\section{Obstructions to spectral and marginal bounds}\label{sec:obstructions}
+% ============================================================================
+
+This section proves Theorem~\ref{thm:obstructions} and records four additional structural barriers that rule out naive extensions of single-cut or entropy-flow methods.
+
+\subsection{Scalar spectral filter no-go (Proof of Theorem~\ref{thm:obstructions}(a))}\label{sec:nogo-spectral}
+
+Fix $D=2^{2b}$, $M=D^2$, $\chi=D^{3/2}$, and any integer $K$ with $D^{23/12}\le K\le M$; set $N:=K/D\ge D^{11/12}$. Observe first that for any vector $Z$ and cut $I$, $B_{I,r}(Z)=\bigl(\sum_{\ell=1}^r s_\ell(\cM_I(Z))^2\bigr)^{1/2}$ equals $\sup\{|\langle\psi,Z\rangle|:\|\psi\|_2=1,\rank_I\psi\le r\}$. Indeed, projecting $Z$ onto the rank-$r$ left singular subspace of $\psi$ and applying Cauchy--Schwarz bounds $|\langle\psi,Z\rangle|$ by the top-$r$ singular-value norm, with equality attained by the normalized rank-$r$ truncated singular value decomposition of $\cM_I(Z)$.
+
+We construct a locally isometrically embedded $\Gamma$ (using product vectors on the two ports of every terminal) whose $W$-marginal operator $T=(K/D)\rho_W^\Gamma$ contains a hierarchy of finite spectra coupled by tridiagonal Jacobi blocks, forcing any scalar filter $f$ to extrapolate across $J$ scales with total coefficient growth $O(1)$.
+
+\paragraph{Step 1: Scales and a tridiagonal Lagrange--Jacobi matrix.}
+Define the integer scales
+\[
+  m := \left\lfloor\frac{3}{5}\log_3 D\right\rfloor, \quad
+  n := 3^m, \quad
+  s := 2^{\lfloor(3/10)\log_2 D\rfloor}, \quad
+  R := 2m^4, \quad
+  C_0 := 2048.
+\]
+Then $m=\Theta(b)$, $n=\Theta(D^{3/5})$, and $s=\Theta(D^{3/10})$. Let $J$ be the largest integer with $R^J/s\le 1/(2C_0 m)$; for all sufficiently large $b$, $1\le J\le m$. Put $a_j:=R^{J-j}/s$ ($0\le j<J$), so $a_0>1/(4C_0 m^5)$.
+
+At each level $0\le j<J$, choose $m$ Chebyshev--Lobatto parent nodes $\lambda_1,\dots,\lambda_m$ as the affine image of $\cos(k\pi/(m-1))$ ($0\le k<m$) on $[a_j/m^4,a_j]$; at level $J$, take the single node $1/s$. For every child node $t$ at level $j+1$ ($0\le j<J$), take all $m$ nodes at level $j$ as its parents. Writing $a:=a_j$, we have $a/(2m^8)\le t\le a/(2m^4)$. Let $l_1(t),\dots,l_m(t)$ be the Lagrange interpolation coefficients of $t$ on the parent nodes $\lambda_1,\dots,\lambda_m$. Because $t<a/m^4=\min_i\lambda_i$, the signs of $l_i(t)$ alternate, so $\sum_{i=1}^m|l_i(t)|=|T_{m-1}(\phi(t))|$, where $T_{m-1}$ is the degree-$(m-1)$ Chebyshev polynomial (which takes alternating values $\pm 1$ on the nodes) and $\phi(x)=(2x-a(1+m^{-4}))/(a(1-m^{-4}))$ maps $[a/m^4,a]$ onto $[-1,1]$. Since $|\phi(t)|\le|\phi(0)|=(m^4+1)/(m^4-1)=:u$ and $u+\sqrt{u^2-1}=(m^2+1)/(m^2-1)$, we obtain
+\begin{equation}\label{eq:cheb-lagrange}
+  \sum_{i=1}^m |l_i(t)|
+  \;\le\; \cosh\!\left((m-1)\ln\frac{m^2+1}{m^2-1}\right)
+  \;\le\; \cosh\!\left(\frac{2}{m}\right)
+  \;\le\; \exp\!\left(\frac{2}{m^2}\right),
+\end{equation}
+using $\ln(1+x)\le x$ (so $(m-1)\ln(1+\frac{2}{m^2-1})\le\frac{2}{m+1}<\frac{2}{m}$) and comparing power series of $\cosh x$ and $\exp(x^2/2)$.
+
+Assign positive weights proportional to $|c_r|$ to the $m+1$ points $(t,\lambda_1,\dots,\lambda_m)$, where $c:=(1,-l_1(t),\dots,-l_m(t))$. Orthonormalize $1,x,\dots,x^m$ with respect to these weights. Because $c$ is orthogonal to all polynomials of degree $<m$, the last orthonormal polynomial has values $\operatorname{sign}(c_r)$ on the nodes (fixing its overall sign). Let $H$ be the $(m+1)\times(m+1)$ real symmetric matrix representing multiplication by $x$ in this orthonormal basis. Then $H$ is tridiagonal with spectrum $\{t,\lambda_1,\dots,\lambda_m\}$, satisfies $tI\le H\le aI$, and for \emph{every} complex function $f$ on the spectrum (with no polynomial assumption on $f$),
+\begin{equation}\label{eq:jacobi-extrap}
+  \gamma_t := f(H)_{m,0}
+  = \frac{f(t)-\sum_{i=1}^m l_i(t)f(\lambda_i)}{1+\sum_{i=1}^m|l_i(t)|}.
+\end{equation}
+
+\paragraph{Step 2: Encoding $H$ in the $W$ marginal via Fourier layers and sparse lifts.}
+In a pair of equally sized port sectors of $U$ and $V$, reserve coordinates $(j,k)$ with $0\le j\le m$ and $k\in\FF_3^m$, plus $n$ extra unused coordinates; each sector has width $w_0:=(m+2)n$. Identify the matched subspace $\spn\{|j,k\rangle_U|j,k\rangle_V\}$ with $\CC^{m+1}\otimes\CC^n$. Let $F_j$ be the unitary three-point discrete Fourier transform acting on digit $j$ of $\FF_3^m$ ($1\le j\le m$), set $V_0:=I$, $V_j:=F_j\cdots F_1$, and $\cV:=\bigoplus_{j=0}^m V_j$. We realize a reducing subspace of $T=(K/D)\rho_W^\Gamma$ on the matched coordinates with operator
+\begin{equation}\label{eq:reducing-T}
+  \cV(H\otimes I_n)\cV^*,
+\end{equation}
+so that $f(T)$ maps layer $0$ to layer $m$ via the off-diagonal block $\gamma_t V_m$.
+
+Recall that a label with product vectors $|u\rangle|e\rangle$ at $B$ and $|f_0\rangle|v\rangle$ at $C$ (all unit) contributes $D^{-1}|u,v\rangle\langle u,v|$ to $T$ by orthogonality at $A$. Set $u_0:=n\lfloor tD/(2n)\rfloor$ and $\mu:=u_0/D$; uniformly over all children, $tD\ge D/s\gg n$, so $t/4\le\mu\le t/2$ for large $b$. First allocate $u_0/n$ rectangles, each indexed by $(x,y)\in\FF_3^m\times\FF_3^m$ with distinct $E,F$ offsets and disjoint $A$ rectangles:
+\begin{equation}\label{eq:layer0-rect}
+  U = V = (0,\,x+y), \qquad E = y, \qquad F = x, \qquad A = |x,y\rangle.
+\end{equation}
+For fixed $x+y$, both $x$ and $y$ run bijectively, maintaining orthonormality at $B,C$ and contributing $\mu|0\rangle\langle 0|\otimes I_n$ to~\eqref{eq:reducing-T}.
+
+Next take the lower bidiagonal Cholesky factor of the positive definite tridiagonal matrix $H-\mu|0\rangle\langle 0|$. After tensoring with $I_n$ and conjugating by $\cV$, a column supported on layers $j,j+1$ with entries $a',b'$ contributes the sum over $k\in\FF_3^m$ of the outer products of the matched vectors $z=a'|j,k\rangle+b'|j+1\rangle F_{j+1}|k\rangle$ (omitting the second term at $j=m$), obtained by changing basis by $V_j^*$ within that block. Each such vector $z$ has at most $4$ nonzero matched entries and squared norm $\|z\|_2^2\le\|H\|_\infty\le a$, so $c_z:=\sum_r|z_r|\le 2\sqrt{a}$ (i.e., $c_z^2\le 4a$). At fixed $j<m$, partition $k\in\FF_3^m$ into three color classes according to its $(j+1)$-st digit; within each class, the vectors $z$ have pairwise disjoint supports even on each individual port $U$ and $V$ (at $j=m$, one class suffices).
+
+To realize $zz^*$ as a sum of product projectors with zero coupling between the matched subspace and its complement, write $z=\sum_{r}z_r|r,r\rangle$ on its support of size $\le 4$. Let $\omega_r\in\{1,e^{2\pi\iu/3},e^{4\pi\iu/3}\}$ be independent cube roots of unity and set unit vectors $p_r:=\sqrt{|z_r|/c_z}\,\omega_r$ and $q_r:=\sqrt{|z_r|/c_z}\,\overline{\omega_r}\,z_r/|z_r|$. Allocate $L_0:=162\lceil 4aD/162\rceil$ slots per class ($2\cdot 3^4=162$ divides $L_0$), put $\beta:=Dc_z^2/L_0\le 1$, and replace $p$ by $\sqrt{\beta}\,p\pm\sqrt{1-\beta}\,|\mathrm{extra}_k\rangle$ using a distinct unused coordinate $|\mathrm{extra}_k\rangle$ outside the matched layers and cycling equally through all phase assignments and signs $\pm 1$. Averaging over the sign kills every cross term involving $|\mathrm{extra}_k\rangle$, while averaging over the cube roots of unity yields exact matched-to-matched block $zz^*$ and exact zero coupling to all unmatched coordinates $(r',s')$ ($r'\ne s'$). All $k$ in one color class share the same $L_0$ indices on $E$ and $F$ because their $U,V$ supports are disjoint. The total number of $E$ (and of $F$) coordinates consumed per pair of port sectors is therefore at most
+\[
+  u_0 + 3(m+1)L_0 \;\le\; C_0 m a D
+\]
+(since $aD\ge 1$ and $L_0\le 4aD+162$).
+
+\paragraph{Step 3: Packing and product-basis completion.}
+There are at most $m^2$ parent-level and child-node combinations. Allocate each combination $p:=\lfloor N/(8m^2 w_0)\rfloor$ disjoint sectors of width $w_0$ on $U$ and on $V$ (using at most $N/8$ names per port in total). Within one combination, choose $h_{\mathrm{m}}:=\lfloor 1/(C_0 m a)\rfloor$ disjoint cyclic matchings between the $p$ sectors on $U$ and the $p$ sectors on $V$; this is feasible because for large $b$, $p\ge N/(32m^3 n)\gg s\ge h_{\mathrm{m}}\ge 1/(2C_0 m a)$ (since $11/12-3/5=19/60>3/10$). Assigning distinct $E,F$ ranges per matching index fits inside $D$ coordinates by the slot bound above and produces $p h_{\mathrm{m}}$ independent copies of~\eqref{eq:reducing-T}, with total layer-$0$ label count
+\begin{equation}\label{eq:Nt-bound}
+  N_t := p h_{\mathrm{m}} n u_0 \;\ge\; \frac{K}{512 C_0 m^{12}}.
+\end{equation}
+
+Separately, reserve $g_0:=\lfloor N/(4s)\rfloor$ aligned groups of $s$ fresh names on $U$ and $V$. For each group, take all $x,y\in[s]$ and $g\in[D/s]$ with $U=x, V=y, E=(y,g), F=(x,g)$ and a separate $s\times s$ rectangle $A=|x,y\rangle$, contributing $I/s$ to $T$ on each group pair and using $g_0 s D\in[K/8,K/4]$ labels.
+
+The $s\times s$ rectangles tile the first $g_0 s$ rows of $A$'s $D\times D$ matrix units exactly; the remaining rows hold a grid of $n\times n$ rectangles of total area at least $(3/4-o(1))D^2>K/8$, accommodating all rectangles~\eqref{eq:layer0-rect}, and the remaining unspecified $A$ labels are assigned unused matrix units injectively. At $B$ and $C$, complete the product orthonormal lists inside each reserved sector at each fixed $E$ or $F$ index, pair every added basis vector in a reserved sector with an unreserved complement vector at the other terminal, and pair remaining complements arbitrarily until $K$ labels are reached (at most $3K/8$ labels were used initially, and each terminal reserved $<D/2$ port names). No added completion term acts on the doubly reserved subspace, preserving all reducing subspaces~\eqref{eq:reducing-T} and $I/s$ blocks of $T$.
+
+\paragraph{Step 4: Single-cut tests and level-by-level extrapolation.}
+Write $A_*:=B_{W,D}((I-f(T))\Gamma)$ and $B_*:=B_{L,\chi}(f(T)\Gamma)$.
+\begin{itemize}
+  \item \emph{Root level ($j=0$):} For any root node $\lambda\ge a_0/m^4>1/(4C_0 m^9)$,~\eqref{eq:reducing-T} provides at least $p h_{\mathrm{m}} n\ge p n$ orthonormal eigenvectors of $T$ with eigenvalue $\lambda$. Projecting $(I-f(T))\Gamma$ onto $\min(D,pn)$ of them (a rank-$\le D$ test on $W$) and using $\rho_W^\Gamma=T/N$ gives
+  \[
+    A_* \;\ge\; \sqrt{\frac{\lambda\min(D,pn)}{N}}\,|1-f(\lambda)|
+    \;\ge\; \frac{|1-f(\lambda)|}{\sqrt{128 C_0}\,m^6}.
+  \]
+  \item \emph{Child transitions ($0\le j<J$):} For any child $t$, test $f(T)\Gamma$ against its layer-$m$ output supported on all layer-$0$ rectangles~\eqref{eq:layer0-rect} belonging to $t$. Because each rectangle~\eqref{eq:layer0-rect} carries $n^2$ labels, there are $N_t/n^2$ such rectangles in total. On each rectangle, $f(T)$ maps $|x,y\rangle_A|(0,x+y)\rangle_W$ into layer $m$ with $W$-vector $\gamma_t V_m|x+y\rangle$; for each of the $n$ outgoing matched coordinates $l\in\FF_3^m$, the $xy$ coefficient matrix $n^{-1/2}e^{2\pi\iu\,l\cdot(x+y)/3}=n^{-1/2}e^{2\pi\iu\,l\cdot x/3}e^{2\pi\iu\,l\cdot y/3}$ has rank $1$ across $F=x\mid E=y$, so each rectangle has crossing rank at most $n$ across $L|L^c$. Summing across all $N_t/n^2$ rectangles therefore uses total crossing rank at most $n\cdot(N_t/n^2)=N_t/n\le D^2/n\le\chi$ (since $n=\Theta(D^{3/5})$ and $\chi=D^{3/2}$). The test is orthogonal to all other labels via its $A$ coordinates and has normalized overlap $|\gamma_t|\sqrt{N_t/K}$ with $f(T)\Gamma$. By~\eqref{eq:Nt-bound},
+  \[
+    |\gamma_t| \;\le\; \sqrt{512 C_0}\,m^6 B_*.
+  \]
+  \item \emph{Base level ($1/s$):} On the $g_0$ separate $s$-sized groups, each $(g,\text{group})$ rectangle is an $s\times s$ all-ones matrix on paired $F,E$ indices, so the entire component has crossing rank at most $g_0(D/s)\le N D/(4s^2)\le D^2/(4s^2)\le\chi$ and norm at least $\sqrt{g_0 s D/K}\ge 1/\sqrt{8}$, yielding $|f(1/s)|\le\sqrt{8}\,B_*$.
+\end{itemize}
+
+Set $\epsilon_j:=\max_{\lambda\text{ at level }j}|1-f(\lambda)|$. Since $\sum_i l_i(t)=1$,~\eqref{eq:cheb-lagrange} and~\eqref{eq:jacobi-extrap} yield
+\[
+  \epsilon_0 \le \sqrt{128 C_0}\,m^6 A_*, \qquad
+  \epsilon_{j+1} \le e^{2/m^2}\epsilon_j + (1+e^{2/m^2})\sqrt{512 C_0}\,m^6 B_*.
+\]
+Because $J\le m$, the accumulated factor $e^{2J/m^2}\le e^{2/m}=O(1)$, so $1\le\epsilon_J+|f(1/s)|\le O(m^7)(A_*+B_*)=O(b^7)\cE(f)$, proving~\eqref{eq:thm4-spectral}.
+
+\paragraph{Step 5: Tensor-power regularization over $T^{\otimes\nu}$.}
+Define a linear functional $\Lambda$ on functions of the root-level nodes by iterating Lagrange extrapolation down the $J$ levels to $1/s$; then $\Lambda(1)=1$ and its coefficient $\ell_1$-norm is at most $e^{2J/m^2}$ by~\eqref{eq:cheb-lagrange}. Each root evaluation $f(\lambda)$ is realized linearly as $\langle\psi_\lambda,f(T)\Gamma\rangle$ by a rank-$D$ vector $\psi_\lambda$ on $W$ of norm $O(m^6)$, so $\Lambda(f)$ is represented by a linear combination of rank-$D$ tests of total norm $O(m^6)$. Conversely, back-substituting~\eqref{eq:jacobi-extrap} expresses $\Lambda(f)$ as $f(1/s)$ minus a linear combination of the $\gamma_t$ whose absolute weights at each level sum to at most $(1+e^{2/m^2})e^{2J/m^2}$; realizing $f(1/s)$ and each $\gamma_t$ linearly by rescaling the unnormalized crossing-test vectors of Step~4 gives a second representation of $\Lambda(f)$ by a sum of rank-$\chi$ tests of total norm $O(m^7)$.
+
+Tensoring these two representations separately $\nu$ times yields multilinear functionals that agree on all functions on the $\nu$-fold product spectrum (since products of point indicators span all such functions), in particular on $f_\nu(\lambda_1,\dots,\lambda_\nu)$. Pairing the first representation with $(I-f_\nu)\Gamma^{\otimes\nu}$ and the second with $f_\nu\Gamma^{\otimes\nu}$ sums to $\Lambda^{\otimes\nu}(1)=1$, every summand has rank at most $D^\nu$ (resp.\ $\chi^\nu$), and the total norms are bounded by $(C m^7)^\nu$ for an absolute constant $C$. Hence the $\nu$-th root of the regularized split functional remains at least $1/(C m^7)=\Omega(b^{-7})$, completing the proof of Theorem~\ref{thm:obstructions}(a).
+
+\subsection{Common-tensor marginal-fidelity obstruction (Theorem~\ref{thm:obstructions}(b))}\label{sec:nogo-marginal}
+
+Fix any $b\ge 3$ at $w=2b$, so $h=2^b\ge 8$, $D=h^2$, $m=D$, and $M=D^2$. Put $a:=h/4$ (even, $a\ge 2$) and $n:=a^2=D/16$. Reserve two disjoint subsets $I,I'\subset[D]$ of size $n$ each, indexed by pairs in $\ZZ_a^2$, together with one additional symbol $*$; this uses $2n+1=D/8+1\le D$ names per port. Write $L:=XUF$ and $R:=YEV$.
+
+Define the unit physical tensor $\phi:=(\phi_1+\phi_2+\phi_3)/\sqrt{3}$ with pairwise orthogonal unit components:
+\begin{itemize}
+  \item $\phi_1:=a^{-3/2}\sum_{\ell,g,t\in\ZZ_a}|x,y,z,y,x,z\rangle_{XYUEFV}$ where $x=(\ell,g)$, $y=(\ell,t)$, and $z=(g,t)$ in $I$;
+  \item $\phi_2:=|\GHZ_{I'}\rangle_L\otimes|*,*,*\rangle_R$ (uniform $\GHZ_n$ on $L$ using $I'$, fixed $|*,*,*\rangle$ on $R$);
+  \item $\phi_3:=|*,*,*\rangle_L\otimes|\GHZ_{I'}\rangle_R$.
+\end{itemize}
+To realize $\phi$ physically on the four-cycle $G_7(b,2b)$, reserve three disjoint index blocks of size $a$ on each inner wire $\ell,g,t$ ($3a=\frac{3}{4}h\le h$). Require $R,S,J$ to accept only matching block indices:
+\begin{itemize}
+  \item Block~1 uses the copy rules of $\phi_1$; its contribution to $J^\times[gu,tv]$ has $a^2$ nonzero entries, hence rank at most $a^2$.
+  \item Block~2 copies $(\ell,g)\in I'$ onto $XF$, enforces $t=\ell$ at $s$ with fixed $YE=(*,*)$, and maps $(t,g)\mapsto U=(t,g)\in I'$ with fixed $V=*$; its contribution to $J^\times$ has only $a$ nonzero columns (indexed by $t$ with $v=*$), hence rank at most $a$.
+  \item Block~3 copies $(\ell,t)\in I'$ onto $YE$, enforces $g=\ell$ at $r$ with fixed $XF=(*,*)$, and maps $(g,t)\mapsto V=(g,t)\in I'$ with fixed $U=*$; its contribution to $J^\times$ has only $a$ nonzero rows (indexed by $g$ with $u=*$), hence rank at most $a$.
+\end{itemize}
+Adjusting block scalar weights yields $\phi=(\phi_1+\phi_2+\phi_3)/\sqrt{3}$, and the total realigned rank satisfies $\rank(J^\times)\le a^2+2a\le D=m$, so matrix factorization produces valid $p,q$ bras $Q_0,P_0$.
+
+Now construct a locally isometrically embedded $\Gamma$ with $K=M$ (all $M$ terms having amplitude $M^{-1/2}$) in three disjoint blocks of terminal pairs:
+\begin{itemize}
+  \item Block~1 runs over all $(x,y)\in I^2$, setting $z:=x+y+(1,0)\pmod a$ in $\ZZ_a^2$ and outputting $|x,y,z,y,x,z\rangle$. Any two of $x,y,z$ determine the third, so all three terminal pair lists are injective. Moreover, Block~1 is orthogonal to $\phi_1$: equality would force $x=(\ell,g), y=(\ell,t), z=(g,t)=x+y+(1,0)\pmod a$, whose second coordinate gives $t\equiv g+t\implies g\equiv 0$ and whose first coordinate then gives $0\equiv 2\ell+1\pmod a$, impossible because $a$ is even.
+  \item Block~2 places $|\GHZ_{I'}\rangle_L\otimes|\GHZ_{I'}\rangle_R$ (all $n^2$ pairs in $(I')^2$ at each terminal, with identical copies on $L$ and $R$).
+  \item Block~3 covers the remaining $M-2n^2$ port pairs at each terminal: order them cyclically, use the identity map at $A$ and $C$, and shift cyclically by one position at $B$. Because every term in $\phi_2$ and $\phi_3$ has identical pairs at $A$ and $B$, Block~3 is orthogonal to both $\phi_2$ and $\phi_3$; Block~2 uses no symbol $*$, so $\langle\phi,\Gamma\rangle=0$ identically.
+\end{itemize}
+
+Finally, compute the five marginal fidelities. Because $\phi_1,\phi_2,\phi_3$ occupy disjoint symbol sets on every port, each listed marginal $\rho^\phi_Z$ is a convex mixture of the three component marginals with weight $1/3$ each. By operator monotonicity of the Uhlmann fidelity $F(A,B)=(\tr\sqrt{\sqrt{A}B\sqrt{A}})^2$ under positive additions in either argument (from Weyl monotonicity of eigenvalues of $\sqrt{A}B\sqrt{A}$ and symmetry $F(A,B)=F(B,A)$):
+\begin{itemize}
+  \item For $Z\in\{XF,YE,UV\}$, $\phi_1$ contributes weight $1/3$ times the uniform diagonal distribution on the $n$ matched pairs $(w,w)$ ($w\in I$). For $\Gamma$, tracing out the third terminal removes coherences across $Z$, and Block~1 contributes weight $n^2/M$ times the exact same uniform diagonal distribution on matched pairs in $I$. Hence $F(\rho^\phi_Z,\rho^\Gamma_Z)\ge (1/3)(n^2/M)=n^2/(3M)=1/768$.
+  \item For $Z=L=XUF$, $\phi_2$ contributes weight $1/3$ on the pure projector $|\GHZ_{I'}\rangle\langle\GHZ_{I'}|_L$, while $|\GHZ_{I'}\rangle\langle\GHZ_{I'}|_L\otimes|\GHZ_{I'}\rangle\langle\GHZ_{I'}|_R\le |\GHZ_{I'}\rangle\langle\GHZ_{I'}|_L\otimes I_R$ and Block~2 has overlap $n/\sqrt{M}$ with $|\GHZ_{I'}\rangle_L\otimes|\GHZ_{I'}\rangle_R$ (supported strictly on $(I')^2$ and hence disjoint from Blocks~1 and~3 as full six-port tuples), giving $\langle\GHZ_{I'}|\rho^\Gamma_L|\GHZ_{I'}\rangle\ge |\langle\GHZ_{I'},\GHZ_{I'}|\Gamma\rangle|^2 = n^2/M$ and $F(\rho^\phi_L,\rho^\Gamma_L)\ge n^2/(3M)=1/768$. The case $Z=R=YEV$ is identical using $\phi_3$.
+\end{itemize}
+This proves Theorem~\ref{thm:obstructions}(b).
+
+\subsection{Four auxiliary structural barriers}\label{sec:aux-barriers}
+
+We briefly record four further obstructions explaining why several natural alternative converse approaches fail on $G_7(b,2b)$.
+
+\begin{remark}[High operator Schmidt rank at one bit of local entropy loss, and unitary-$\ell_1$ scaling]\label{rem:swap}
+On a terminal's two ports of dimension $D$ each, the projective measurement $E_\pm=(I\pm\SWAP)/2$ has probabilities $(1\pm 1/D)/2$ on the maximally mixed state, costing at most $1$ bit of mean local entropy deficit, yet its realignment has eigenvalues $(D\pm 1)/2$ on the identity line and $\pm 1/2$ on the orthogonal complement, giving exact operator Schmidt rank $D^2$ (hence any square factor $G^*G=E_\pm$ has port-product length $m\ge D$). Thus any converse attempting to bound $\EE\log(m_Bm_C)$ in~\eqref{eq:thm3-oprank} solely by local entropy loss fails. Note also that while $\|E_\pm\|_{U,1}=\frac{1}{2}+\frac{1}{2}=1$ in the unitary $\ell_1$-norm ($\|G\|_{U,1}:=\inf\{\sum_\ell|\alpha_\ell|:G=\sum_\ell\alpha_\ell U_\ell, U_\ell\text{ unitary}\}$), expanding $E_\pm$ into unitaries by the triangle inequality bounds only the \emph{unnormalized} (probability-weighted) overlap $\sqrt{p_z F_z}\le \sup_{U}|\langle\GHZ_K|(U\otimes I)\phi_z\rangle|$, leaving a $p_z^{-1/2}$ factor on conditional overlap $\sqrt{F_z}$ (for instance, on $\sqrt{4/5}\,|0,00,0\rangle+\sqrt{1/5}\,|1,\psi^-,1\rangle$, the symmetric outcome $E_+$ occurs with probability $4/5$ and raises conditional product overlap from $\sqrt{4/5}$ to $1$). Applying $E_\pm$ across $r=o(b)$ blocks thus preserves subexponential control of $p_z F_z$ up to $4^r=2^{o(b)}$, without ruling out post-selected fidelity increases.
+\end{remark}
+
+\begin{remark}[Failure of two-sided projection bounds]\label{rem:twosided-proj}
+For any single orthogonal projection $J$ on $P=UF$ and locally isometrically embedded $\Gamma$, tracing $A,E$ yields $K\|\cM_W(J\Gamma)\|_\infty^2\le\|\tr_F J\|_\infty$, and symmetrically on $Q=EV$. However, combining two projections $J$ on $UF$ and $J'$ on $EV$ breaks this bound by an unbounded factor: with $D=2n^2$ (two sectors of size $n^2$ per port, unprimed and primed) and $K=n^4$ labels $(a,b,c,h)\in[n]^4$ placing $U=(a,b)$, $E=(c,h)$, $F=(a,c)$, $V=(b,h)$, projecting $UF$ onto $\spn\{2^{-1/2}(|(a,b),(a,c)\rangle+|(b,c)',(a,0)'\rangle)\}$ and $EV$ onto $\spn\{2^{-1/2}(|(c,h),(b,h)\rangle+|(h,0)',(b,c)'\rangle)\}$ gives $\|\tr_F J\|_\infty=\|\tr_E J'\|_\infty=n/2$, whereas for each fixed primed $W$-pair $((b,c)',(b,c)')$ the $n^2$ values of $(a,h)$ sit on orthogonal terminal-$A$ basis vectors with amplitude $1/(4\sqrt{K})$ each, giving row squared norm $n^2/(16K)$ and hence $K\|\cM_W(JJ'\Gamma)\|_\infty^2\ge n^2/16$.
+\end{remark}
+
+\begin{remark}[Feasibility of single-site entropy-drop flows at rate $4$]\label{rem:entropy-drop}
+Along any pure trajectory, the average entropy decrease on a cut $S\subset V$ induced by an instrument at site $i\notin S$ equals the Holevo information on $S$, which is nonnegative and monotone under enlarging $S\not\ni i$. Summing over instruments at each site produces seven set functions whose entrywise sum on a rate-$4$ conversion of $G_7(1,2)$ must equal $w(\delta S)-4$ when $S$ separates terminals and $w(\delta S)$ otherwise. An explicit nonnegative monotone assignment on all $2^7=128$ subsets (supported purely on the four helpers $r,s,q,p$, verified in exact integer arithmetic in \texttt{verify\_7site.py}) satisfies every constraint, proving that single-site entropy-drop inequalities alone cannot separate $G_7(1,2)$ from rate~$4$.
+\end{remark}
+
+\begin{remark}[Choi-rank obstruction to basis changes at the merged helper]\label{rem:choi-ueb}
+On the merged helper $H_0$, an isometry $\sum_{j=1}^{h^2}|j,j\rangle\langle\beta_j|$ coherently copying the index of an arbitrary complete maximally entangled orthonormal basis $\{\beta_j\}$ on $\CC^h\otimes\CC^h$ (including any non-Abelian unitary error basis) maps locally entangled references at $q$ and $p$ to $h^{-1}\sum_{j=1}^{h^2}|j,j\rangle\otimes\overline{\beta_j}$, which has $h^3$ equal Schmidt coefficients across $q|p$. Any separable branch using only a $pq$ Bell pair of dimension $m=2^w$ has Schmidt rank at most $m$, hence normalized squared overlap at most $m/h^3=2^{w-3b}$ whenever $w<3b$.
+\end{remark}
+
+% ============================================================================
+\section{Finite-length non-stabilizer separations}\label{sec:finite}
+% ============================================================================
+
+This section proves all five parts of Theorem~\ref{thm:finite}.
+
+\subsection{Shortened two-cut proof of exact full-size impossibility}\label{sec:finite-imposs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}(a)]
+Suppose a six-port tensor $H$ with $\rank_W H\le D$ and $\rank_L H\le\chi<D^2$ ($\Delta>0$) admits a diagonal restriction to $\GHZ_{D^2}$. Because the output has full local rank $M=D^2$ at each terminal, the three terminal maps are invertible, so $H=\sum_{i=1}^M a_i\otimes b_i\otimes c_i$ for three bases $\{a_i\}$ of $XY$, $\{b_i\}$ of $UE$, and $\{c_i\}$ of $FV$. Contracting with the dual basis element $a_i^*$ shows that the image of $\cM_W(H)$ contains $(\mathrm{supp}_U b_i)\otimes(\mathrm{supp}_V c_i)$ for every $i$. Since $\{b_i\}$ and $\{c_i\}$ span $UE$ and $FV$, the $U$-supports span $U$ and the $V$-supports span $V$. Pick $D$ product vectors $u_j\otimes v_j$ ($1\le j\le D$) in the $W$-image whose first factors $u_j$ are linearly independent. Because $\rank_W H\le D$, these $D$ vectors span the entire $W$-image, so $\{v_j\}$ must also span $V$ and hence be linearly independent. In the bases $\{u_j\}$ and $\{v_j\}$, the $W$-image is the diagonal space $\spn\{u_j\otimes v_j\}$, whose only nonzero product vectors are scalar multiples of the matched lines $u_j\otimes v_j$. Therefore every $b_i=u_{j(i)}\otimes e_i$ and $c_i=f_i\otimes v_{j(i)}$ for a common index $j(i)\in\{1,\dots,D\}$.
+
+For each $j\in\{1,\dots,D\}$, independence of $\{b_i\}$ forces at most $D$ indices $i$ with $j(i)=j$; since there are $M=D^2$ indices in total, each $j$ occurs exactly $D$ times, and the corresponding $\{e_i\}$ and $\{f_i\}$ form bases of $E$ and $F$. In the $L|L^c=(XUF)|(YEV)$ flattening, the $D$ blocks indexed by $j$ sit on disjoint $U$-rows ($u_j$) and disjoint $V$-columns ($v_j$). Within block $j$, applying the invertible basis changes mapping $\{f_i\}$ and $\{e_i\}$ to the standard bases of $F$ and $E$ yields the block-diagonal matrix $\bigoplus_{i:j(i)=j}a_i$, whose rank is $\sum_{i:j(i)=j}\rank(a_i)\ge D$ because every basis vector $a_i$ is nonzero. Summing over $j=1,\dots,D$ gives $\rank_L H\ge D^2>\chi$, a contradiction.
+\end{proof}
+
+\subsection{Deterministic non-stabilizer protocols beating \texorpdfstring{$1/2$}{1/2}}\label{sec:finite-det}
+
+We give two complementary, completely exact algebraic constructions proving Theorem~\ref{thm:finite}(b): an interactive three-round protocol on a single qubit Bell triangle achieving $F=\frac{3\sqrt{3}}{2}-2>0.598076$, and a zero-terminal-interaction four-cycle protocol achieving $F>0.57198$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}(b)(i)]
+Consider the qubit Bell triangle
+\[
+  \langle 2,2,2\rangle = 2^{-3/2}\sum_{x,y,z\in\{0,1\}} |x,y\rangle_A|x,z\rangle_B|y,z\rangle_C,
+\]
+labeling each terminal's four basis states $00,01,10,11$ by $0,1,2,3$. We execute three deterministic $\LOCC$ rounds:
+
+\paragraph{Round 1 ($A$ Pauli-twirled diagonal instrument).}
+Terminal $A$ applies the $16$-outcome instrument $K^{(A)}_{P_1,P_2}:=\frac{1}{4}\diag(\sqrt{w_A})(P_1\otimes P_2)$ for $(P_1,P_2)\in\{I,X,Y,Z\}^2$, where
+\[
+  w_A := \left(\frac{4}{1+2\sqrt{3}},\;\frac{4\sqrt{3}}{1+2\sqrt{3}},\;\frac{4\sqrt{3}}{1+2\sqrt{3}},\;0\right).
+\]
+Since $\sum_{P_1,P_2}(P_1\otimes P_2)^*D(P_1\otimes P_2)=4\tr(D)I_4$ and $\sum w_A=(4+8\sqrt{3})/(1+2\sqrt{3})=4$, the instrument is complete. Terminal $A$ broadcasts $(P_1,P_2)$, and $B,C$ apply the entrywise complex conjugates $\overline{P_1},\overline{P_2}$ to their $AB,AC$ qubits respectively. Because $(P\otimes\overline{P})|\Phi^+_2\rangle=|\Phi^+_2\rangle$ holds identically for every $P\in\{I,X,Y,Z\}$, all $16$ outcomes yield the exact same state with equal weight $1/16$.
+
+\paragraph{Round 2 ($B$ $BC$-Pauli-twirled diagonal instrument).}
+Terminal $B$ applies the $4$-outcome instrument $K^{(B)}_{P_3}:=\frac{1}{2}\diag(\sqrt{w_B})(I_{AB}\otimes P_3)$ for $P_3\in\{I,X,Y,Z\}$, where
+\[
+  w_B := \bigl(\sqrt{3}-1,\;3-\sqrt{3},\;2,\;0\bigr).
+\]
+Completeness holds because $\sum_{P_3}(I\otimes P_3)^*\diag(w_B)(I\otimes P_3)=2\diag(w_{B,0}+w_{B,1},w_{B,2}+w_{B,3})\otimes I_2=4 I_4$. Terminal $B$ broadcasts $P_3$ and $C$ applies $\overline{P_3}$ on its $BC$ qubit. All $64$ joint outcomes produce the exact same normalized five-term pure state
+\[
+  |\psi\rangle = a_{000}|0,0,0\rangle + a_{001}|0,1,1\rangle + a_{010}|1,0,2\rangle + a_{011}|1,1,3\rangle + a_{100}|2,2,0\rangle,
+\]
+with positive amplitudes satisfying
+\begin{align*}
+  a_{000}^2 &= \frac{\sqrt{3}-1}{2(1+2\sqrt{3})}, &
+  a_{001}^2 = a_{010}^2 &= \frac{3-\sqrt{3}}{2(1+2\sqrt{3})}, \\
+  a_{011}^2 &= 3a_{000}^2 = \frac{3(\sqrt{3}-1)}{2(1+2\sqrt{3})}, &
+  a_{100}^2 &= \frac{\sqrt{3}}{1+2\sqrt{3}}
+\end{align*}
+(summing to $(4(\sqrt{3}-1)+2(3-\sqrt{3})+2\sqrt{3})/(2(1+2\sqrt{3}))=1$).
+
+\paragraph{Round 3 ($C$ two-outcome instrument and adaptive unitaries at $A,B$).}
+Set $t:=2-\sqrt{3}\in(0,1)$, so $1-t^2=4\sqrt{3}-6=2\sqrt{3}(2-\sqrt{3})>0$, and put $c:=\sqrt{(1-t^2)/2}=\sqrt{2\sqrt{3}-3}$. Define two real $4\times 4$ Kraus matrices at $C$:
+\[
+  E_0 := \frac{1}{\sqrt{2}}
+  \begin{pmatrix}
+    \sqrt{2}\,c & 0 & 0 & 0 \\
+    t & 0 & -1 & 0 \\
+    0 & 1 & 0 & 1 \\
+    0 & 0 & 0 & 0
+  \end{pmatrix},
+  \qquad
+  E_1 := \frac{1}{\sqrt{2}}
+  \begin{pmatrix}
+    \sqrt{2}\,c & 0 & 0 & 0 \\
+    -t & 0 & -1 & 0 \\
+    0 & -1 & 0 & 1 \\
+    0 & 0 & 0 & 0
+  \end{pmatrix}.
+\]
+Direct multiplication verifies completeness $E_0^{\mathsf{T}}E_0+E_1^{\mathsf{T}}E_1=I_4$ (column~$0$ gives $2c^2+t^2=1$; columns~$1,2,3$ give $1/2+1/2=1$; cross terms $(0,2)$ and $(1,3)$ cancel as $\mp t/2\pm t/2=0$ and $\pm 1/2\mp 1/2=0$). Set $\cos\theta:=\sqrt{(\sqrt{3}-1)/2}$ and $\sin\theta:=\sqrt{(3-\sqrt{3})/2}$ (so $\cos^2\theta+\sin^2\theta=1$). Upon hearing outcome $s\in\{0,1\}$ from $C$, terminals $A$ and $B$ apply the real orthogonal matrices
+\[
+  U_A^{(s)} :=
+  \begin{pmatrix}
+    0 & 0 & 1 & 0 \\
+    \cos\theta & (-1)^{s+1}\sin\theta & 0 & 0 \\
+    (-1)^s\sin\theta & \cos\theta & 0 & 0 \\
+    0 & 0 & 0 & 1
+  \end{pmatrix},
+  \qquad
+  U_B^{(s)} :=
+  \begin{pmatrix}
+    0 & 0 & 1 & 0 \\
+    (-1)^s & 0 & 0 & 0 \\
+    0 & 1 & 0 & 0 \\
+    0 & 0 & 0 & 1
+  \end{pmatrix}.
+\]
+For both $s\in\{0,1\}$, computing the diagonal amplitudes $d_k:=\langle k,k,k|(U_A^{(s)}\otimes U_B^{(s)}\otimes E_s)|\psi\rangle$ gives $d_3=0$ and identical values
+\begin{align*}
+  d_0 &= c\,a_{100} = \sqrt{\frac{6-3\sqrt{3}}{1+2\sqrt{3}}} = \frac{3-\sqrt{3}}{\sqrt{2(1+2\sqrt{3})}}, \\
+  d_1 &= \frac{t a_{000}\cos\theta + a_{010}\sin\theta}{\sqrt{2}} = \frac{\sqrt{3}-1}{\sqrt{2(1+2\sqrt{3})}}, \\
+  d_2 &= \frac{a_{001}\sin\theta + a_{011}\cos\theta}{\sqrt{2}} = \frac{3-\sqrt{3}}{\sqrt{2(1+2\sqrt{3})}},
+\end{align*}
+using $6-3\sqrt{3}=\frac{3}{2}(\sqrt{3}-1)^2$ and $(2-\sqrt{3})(\sqrt{3}-1)+(3-\sqrt{3})=2(\sqrt{3}-1)$. Thus both outcomes yield the exact same overlap $v_s=\frac{1}{2}(d_0+d_1+d_2)=\frac{5-\sqrt{3}}{2\sqrt{2(1+2\sqrt{3})}}$, and the deterministic squared fidelity is
+\begin{align*}
+  F &= v_0^2 + v_1^2 = 2v_0^2
+  = \frac{(5-\sqrt{3})^2}{4(1+2\sqrt{3})}
+  = \frac{14-5\sqrt{3}}{2(1+2\sqrt{3})} \\
+  &= \frac{(14-5\sqrt{3})(2\sqrt{3}-1)}{22}
+  = \frac{3\sqrt{3}}{2}-2
+  = 0.598076\ldots
+\end{align*}
+
+To obtain the five corollaries on $G_7(b,w)$, note that on $G_7(1,1)$, using the trees $(Ar,Cr,qr,Bq)$ and $(As,Bs,ps,Cp)$ produces $2$ exact $\GHZ$ bits and swapping on the remaining outer edges via $r,s,pq$ produces a qubit Bell triangle $\langle 2,2,2\rangle$ (leaving $rs$ spare), yielding $|\GHZ_4\rangle\otimes\langle 2,2,2\rangle$. Applying the above protocol to $\langle 2,2,2\rangle$ immediately gives $F\ge\frac{3\sqrt{3}}{2}-2$ on $G_7(1,1)$ ($K=16$; recall $\tau=3.5<4$ here, so this is a finite-block fidelity separation against the stabilizer ceiling $1/2$ rather than a rate statement) and hence also on $G_7(1,2)$. Combining with $(1,3)\to 4$ exact bits gives $G_7(2,4)$ ($K=256$); combining with Nilsson's $(6,12)\to 23$ exact stabilizer block~\cite[Section~8.3]{Nilsson2026} gives $G_7(7,13)$ and $G_7(7,14)$ ($K=2^{27}$), strictly beating the adaptive stabilizer maximum $1/2$ of~\cite[Theorem~14]{Nilsson2026} in all five instances.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}(b)(ii)]
+On $G_7(1,2)$, helpers $p$ and $q$ can deterministically prepare any unit bipartite state $J$ of Schmidt rank at most $4$ on $(g,U)|(t,V)$ (where $g,t$ are qubits and $U,V$ have dimension $4$): helper $p$ prepares $J$ with the $q$-side compressed into its $4$-dimensional Schmidt support, teleports that register to $q$ via the dimension-$4$ link $pq$, and $q$ decompresses. Next $q$ teleports $g$ to $r$ via $qr$ and $p$ teleports $t$ to $s$ via $ps$.
+
+Using the remaining $rs$ Bell pair (bit $\ell\in\{0,1\}$), helper $r$ applies the $4\times 4$ unitary mapping $(\ell,g)\mapsto x=2i+a\in[4]$ with entries
+\[
+  R_{x,\ell g} := 2^{-1/2}(-1)^{a\ell}(O_\ell)_{i,g}, \qquad
+  O_0 := I_2, \qquad
+  O_1 := \frac{1}{5}\begin{pmatrix} 3 & 4 \\ -4\iu & 3\iu \end{pmatrix},
+\]
+and helper $s$ applies $\overline{R}$ to $(\ell,t)$ to produce $y\in[4]$. Helpers $r,s$ coherently copy $x$ to $(X,F)$ and $y$ to $(Y,E)$ via teleportation, while $q,p$ teleport $U,V$ to $B,C$. In the orthonormal coordinates where copied labels are implicit, the resulting pure output state is
+\[
+  \Psi_{xyuv} = 2^{-1/2}\sum_{\ell,g,t\in\{0,1\}} R_{x,\ell g}\,\overline{R_{y,\ell t}}\,J_{gu,tv}.
+\]
+Define local terminal target bases over $\QQ(\iu,\sqrt{2})$ by putting $d_0:=9/41$, $a_0:=40/(41\sqrt{2})$, $b_0:=16/41$,
+\[
+  Q_0 := I_4, \qquad
+  Q_2 := \begin{pmatrix}
+    a_0 & 0 & b_0 & b_0-1 \\
+    a_0 & 0 & b_0-1 & b_0 \\
+    d_0 & 0 & a_0 & a_0 \\
+    0 & 1 & 0 & 0
+  \end{pmatrix},
+\]
+defining $(Q_{2j+1})_{xu}:=(Q_{2j})_{x\oplus 1,\,u}$ for $j\in\{0,1\}$ (swapping both row pairs $(0,1)$ and $(2,3)$ in each of $Q_0$ and $Q_2$; each $Q_y$ is real orthogonal since $2a_0^2+d_0^2=1$ and $2b_0=1-d_0$), and setting $z:=(-1-\iu)/\sqrt{2}$,
+\[
+  P := \begin{pmatrix}
+    1 & 1 & z & \bar{z} \\
+    1 & 1 & \bar{z} & z \\
+    \bar{z} & z & -1 & -1 \\
+    z & \bar{z} & -1 & -1
+  \end{pmatrix}, \qquad
+  G_{xyuv} := \frac{1}{4}P_{xy}(Q_y)_{xu}(Q_x)_{yv}.
+\]
+Terminal $A$ applies the coherent diagonal phase unitary $\sum_{x,y}\overline{P_{xy}}|x,y\rangle\langle x,y|$; coherently controlled on $y$, $B$ maps the orthonormal rows $(Q_y)_x$ to $|x\rangle$; coherently controlled on $x$, $C$ maps $(Q_x)_y$ to $|y\rangle$. Thus $G$ is locally unitarily equivalent to $|\GHZ_{16}\rangle$ with zero classical communication between terminals.
+
+Form the $8\times 8$ Hermitian matrix $Z_{gu,tv}:=2^{-1/2}\sum_{x,y,\ell}G_{xyuv}\overline{R_{x,\ell g}}R_{y,\ell t}$ over $\QQ(\iu,\sqrt{2})$, and let $P_{\mathrm{top}}$ be the spectral projector onto the top four squared singular values of $Z$. Setting $J:=ZP_{\mathrm{top}}/\sqrt{2r_3+4/25}$ (the rank-$4$ truncated singular value decomposition of $Z$ normalized to unit Frobenius norm, which is algebraic because $P_{\mathrm{top}}$ is a polynomial in $Z^*Z$ with algebraic coefficients) gives $\langle G,\Psi\rangle=\langle Z,J\rangle$, so the deterministic squared fidelity $F$ equals the sum of the four largest squared singular values of $Z$.
+
+The $2\times 2$ principal submatrix on $u=v=1$ decouples cleanly from its $6$-dimensional complement and satisfies $Z_{\{1,5\}}^*Z_{\{1,5\}}=(2/25)I_2$, contributing two squared singular values equal to $2/25$. On the $6$-dimensional complement, transforming to the ordered orthonormal basis $|0\rangle,(|2\rangle+|3\rangle)/\sqrt{2},\iu(|2\rangle-|3\rangle)/\sqrt{2}$ on the four-dimensional port factor yields the exact real symmetric matrix $H:=84050\sqrt{32}\,L^*ZL=A+\sqrt{2}(C+C^{\mathsf{T}})$, where (with standard basis vectors $e,f\in\RR^2$ and $x,y,z'\in\RR^3$, $r=3e+4f$, $m=-4e+3f$, $a=9x+40y$, $b'=40x-9y$)
+\begin{align*}
+  A &= 2\bigl[(25ee^{\mathsf{T}}+rr^{\mathsf{T}})\otimes 41^2xx^{\mathsf{T}} - (25ff^{\mathsf{T}}+mm^{\mathsf{T}})\otimes aa^{\mathsf{T}}\bigr], \\
+  C &= -41\bigl[(25ef^{\mathsf{T}}-rm^{\mathsf{T}})\otimes(b'y^{\mathsf{T}}+41z'z'^{\mathsf{T}}) + (25ef^{\mathsf{T}}+rm^{\mathsf{T}})\otimes(41z'y^{\mathsf{T}}-b'z'^{\mathsf{T}})\bigr].
+\end{align*}
+Evaluating the characteristic polynomial $\det(\lambda I-L^*ZL)$ by the Faddeev--LeVerrier trace recurrence over $\ZZ[\sqrt{2}]$ shows that all odd coefficients vanish, so $\det(\lambda I-L^*ZL)=q(\lambda^2)$ with monic cubic
+\begin{align*}
+  q(x) ={}& x^3 - \frac{1481}{6724}x^2
+  + \left(\frac{3564622677}{452121760000} - \frac{5964\sqrt{2}}{1723025}\right)x \\
+  & - \frac{6976519769}{90424352000000} + \frac{83274\sqrt{2}}{1766100625}.
+\end{align*}
+Because $L^*ZL$ is Hermitian, $q$ has three real nonnegative roots $0\le r_1\le r_2\le r_3$, each yielding a pair $\pm\sqrt{r_k}$ of eigenvalues of $L^*ZL$ (hence two squared singular values equal to $r_k$). At $x_0=20599/100000$, writing $q(x_0)=\alpha+\beta\sqrt{2}$ with exact rationals $\alpha>0,\beta<0$ and checking $\alpha^2<2\beta^2$ certifies $q(x_0)<0$. Since $q$ is monic cubic ($\lim_{x\to+\infty}q(x)=+\infty$), the intermediate value theorem guarantees $r_3>x_0$. Including the two eigenvalues from the $\{1,5\}$ block, the top four squared singular values of $Z$ sum to at least
+\[
+  F \;\ge\; 2r_3 + \frac{4}{25} \;>\; 2\cdot\frac{20599}{100000} + \frac{4}{25} \;=\; 0.57198.
+\]
+(Note that tensoring this $(1,2)$ block with Nilsson's $(6,12)\to 23$ block gives an ordinary $\LOCC$ protocol at $(7,14,2^{27})$ with $F>0.57198$---already surpassed by Theorem~\ref{thm:finite}(b)(i)---whereas no exact $23$-bit helper-only block on $(6,12)$ exists by Theorem~\ref{thm:restricted}(b), since $(13\cdot 6+12)/4=22.5<23$.)
+\end{proof}
+
+\subsection{Exact heralded non-stabilizer protocols}\label{sec:finite-heralded}
+
+We now prove parts~(c), (d), and~(e) of Theorem~\ref{thm:finite}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}(c)]
+Let $v_0=(1,1,1)$, $v_1=(1,-1,-1)$, $v_2=(-1,1,-1)$, $v_3=(-1,-1,1)$, let $n_j:=v_j/\sqrt{3}$, and let $|d_j\rangle\in\CC^2$ be normalized qubit spinors with Bloch vectors $n_j$ (so $|d_j\rangle\langle d_j|=\frac{1}{2}(I+n_j\cdot\boldsymbol{\sigma})$ and $|d_j^\perp\rangle\langle d_j^\perp|=\frac{1}{2}(I-n_j\cdot\boldsymbol{\sigma})$). Set $U_y:=\frac{1}{2}(I-\iu\,v_y\cdot\boldsymbol{\sigma})$ ($y\in[4]$). Direct computation gives $U_y^*U_y=I_2$ and $\tr(U_y^*U_{y'})=2\delta_{yy'}$. Conjugation by $U_y$ rotates $\RR^3$ by $120^\circ$ about $n_y$, sending $v$ to $\frac{1}{2}(-v+(v_y\cdot v)v_y+v_y\times v)$; this induces a permutation $\sigma_y$ of $[4]$ fixing $y$ and cycling the other three labels, with rows $(0,2,3,1),(3,1,0,2),(1,3,2,0),(2,0,1,3)$. Identifying $[4]\cong\FF_2^2$, letting $\pi=\sigma_0$ (which fixes $0$ and cycles $1,2,3$ linearly over $\FF_2$), we have $\sigma_y(z)=\pi(z)\oplus\pi(y)\oplus y$.
+
+On $G_7(1,2)$, use $pq$ as a dimension-$4$ Bell pair with coherent label $z\in[4]$ and leave $qr$ unused.
+\begin{enumerate}
+  \item Controlled on $z$, helper $p$ measures its $ps$ qubit in the conjugate basis to $(|d_z\rangle,|d_z^\perp\rangle)$ and broadcasts the outcome (fair and independent of $z$); helper $s$ holds $|d_z\rangle$ on outcome~$0$ and $|d_z^\perp\rangle$ on outcome~$1$ (in the second case, replace every $|d_j\rangle$ below by $|d_j^\perp\rangle$, which leaves all permutations and squared overlaps invariant).
+  \item Helper $r$ applies the isometry with rows $\langle d_x^\perp|/\sqrt{2}$ ($x\in[4]$) on its $rs$ qubit (isometric because $\sum_{x=0}^3|d_x^\perp\rangle\langle d_x^\perp|=2I_2$).
+  \item Helper $s$ applies the $4\times 4$ unitary with entry $(U_y)_{a,t}/\sqrt{2}$ in row $y$ and column $(a,t)$ to its $rs,ps$ qubits (unitary by $\tr(U_y^*U_{y'})=2\delta_{yy'}$).
+  \item Helpers coherently copy $x,y$ to the neighbors of $r,s$ and teleport both copies of $z$ from $q,p$ to $B,C$.
+\end{enumerate}
+Conditional on $p$'s fair bit, the amplitude on terminal views $(x,y)$, $(y,z)$, $(x,z)$ is $(4\sqrt{2})^{-1}\langle d_x^\perp|U_y|d_z\rangle$. Because distinct tetrahedral spinors satisfy $|\langle d_x|d_{x'}\rangle|^2=1/3$, we have $|\langle d_x^\perp|d_{x'}\rangle|^2=1-1/3=2/3$ for $x\ne x'$ and $0$ for $x=x'$. Hence the squared amplitude equals $\frac{1}{32}\cdot\frac{2}{3}=\frac{1}{48}$ when $x\ne\sigma_y(z)$ and $0$ when $x=\sigma_y(z)$.
+
+If each terminal projects onto unequal local pairs, then for every ordered pair $y\ne z$ the single excluded label $\sigma_y(z)$ is a third distinct label, leaving a unique surviving $x\notin\{y,z,\sigma_y(z)\}$. All three pair projections are injective on the resulting $12$ triples (of squared amplitude $1/48$ each), and local phase removal at one terminal yields exact $|\GHZ_{12}\rangle$ with $p=12/48=1/4$. To raise $p$ to $1/3$, terminal $A$ first applies the complete four-outcome diagonal measurement $M_a=\diag(\one[x\oplus a\ne y]/\sqrt{3})$ ($a\in[4]$; each pair $(x,y)$ appears in $3$ operators), broadcasts $a$, and shifts $x\mapsto x\oplus a$ (at $A,C$) and $z\mapsto z\oplus\pi^{-1}(a)$ (at $B,C$), preserving the support and squared amplitudes (with local phases removed after relabeling); $B$ and $C$ then apply their unequal-pair projections. Each of the $4$ outcomes $a$ yields $12$ equal-modulus triples of weight $1/(3\cdot 48)$, giving total success probability $4\cdot 12/(3\cdot 48)=1/3$ and $F=1$.
+
+Finally, consider the general label-copying restriction class on $G_7(b,2b)$ where $r,s$ output copied labels $(x,x)$ and $(y,y)$, $pq$ outputs only matched pairs $(z,z)$ on $UV$ with $qr,ps$ open, and terminals keep subsets of local pairs, rescale, and injectively relabel. We prove $K\le D^2-D$ (so $K_{\max}=12$ at $D=4$). Suppose for contradiction that $K>D^2-D$. Then every $z\in[D]$ must be used and some $z_0$ must support all $D$ pairs of a permutation between $x$ and $y$. Write $W_z$ for the $h\times h$ coefficient matrix of label $z$ on $(g,t)$. The realignment on $(z_q,g)|(z_p,t)$ has rank $\sum_{z=0}^{D-1}\rank(W_z)\le D$, so $\rank(W_z)=1$ for every $z$. Consequently the $D\times D$ amplitude matrix $A^{(z_0)}[x,y]$ for fixed $z_0$ is a contraction through the single $rs$ edge (dimension $h=\sqrt{D}$), so $\rank(A^{(z_0)})\le\sqrt{D}$. On the other hand, because all $D$ permutation entries at $z_0$ survive, neither $B$ nor $C$ can delete any $(y,z_0)$ or $(x,z_0)$, so every nonzero entry of $A^{(z_0)}$ not eliminated by $A$ must be zero off the permutation. After permuting columns, $A^{(z_0)}$ has nonzero diagonal and at most $D-1$ nonzero off-diagonal entries (since $A$ deletes $<D$ pairs). Viewing nonzero off-diagonal entries as directed edges on $D$ vertices and averaging a random vertex ordering with its reverse yields an ordering with at most $\lfloor(D-1)/2\rfloor$ backward edges; deleting one endpoint per backward edge leaves an upper-triangular principal submatrix with nonzero diagonal of size at least $D-\lfloor(D-1)/2\rfloor=\lceil(D+1)/2\rceil>\sqrt{D}$ (for all $D\ge 2$), contradicting $\rank(A^{(z_0)})\le\sqrt{D}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}(d) and~(e)]
+On $G_7(b,2b)$, swapping $A,C$ through $r$, $A,B$ through $s$, and $B,C$ through $p,q$ prepares the Bell triangle
+\[
+  \langle D,D,D\rangle = D^{-3/2}\sum_{x,y,z\in[D]} |x,y\rangle_A|y,z\rangle_B|x,z\rangle_C.
+\]
+Retaining any subset $T\subset[D]^3$ whose three pairwise shadows $T_{xy},T_{yz},T_{xz}$ each have size $K=|T|$ and whose join equals $T$ yields exact $|\GHZ_K\rangle$ with probability $K/D^3$.
+
+For~(e), this is the classical Strassen--Behrend lower bound $Q(\langle D,D,D\rangle)\ge D^{2-o(1)}$ on the subrank of the matrix-multiplication tensor~\cite{Strassen1987,Behrend1946}: set $n:=D-1$ (odd) and let $S\subset\ZZ/n\ZZ$ contain no nontrivial three-term arithmetic progression ($a+b\equiv 2c\pmod n\implies a=b=c$). Take $T:=\{(x,x+s,x+2s)\bmod n:x\in\ZZ/n\ZZ,s\in S\}$ of size $K=n|S|$. The three shadows fix differences $a=y-x\in S$, $b=z-y\in S$, and $2c=z-x\in 2S$, forcing $a+b\equiv 2c\pmod n$ and hence $a=b=c$, so the join equals $T$. By Behrend's sphere construction~\cite{Behrend1946} (taking $m=\lfloor\sqrt{\log n}\rfloor$, $h'=\lfloor(n/2)^{1/m}/2\rfloor$, encoding $m$-tuples in $[0,h'-1]^m$ in base $2h'$, and selecting the most populous squared Euclidean norm, giving $|S|\ge (h')^m/(1+m(h')^2)$), we obtain $\log K=4b-O(\sqrt{b})$ with $p=K/D^3=2^{-2b-O(\sqrt{b})}$.
+
+For~(d), on edge dimension $8$ partition $[8]$ into two blocks $\{0,1,2,3\}$ and $\{4,5,6,7\}$ and define $32$ triples:
+\begin{itemize}
+  \item for $z=0$: $(x,x+4,0)$ ($0\le x<4$); for $z=1$: $(x+4,x,1)$ ($0\le x<4$);
+  \item assign $z\in\{2,3,4,5,6,7\}$ bijectively to the six two-element subsets $\{a,b\}\subset\{0,1,2,3\}$; writing $\{c,d'\}=\{0,1,2,3\}\setminus\{a,b\}$, include $(a,b,z)$, $(b,a,z)$, $(4+c,4+d',z)$, and $(4+d',4+c,z)$.
+\end{itemize}
+The $xy$-shadow consists of all $24$ unequal within-block pairs plus all $8$ equal-offset cross-block pairs; every pair in any of the three shadows identifies a unique triple, and the join equals $T_{32}$. Moreover, for every $y\in[8]$, exactly $4$ values of $x$ satisfy $(x,y)\in T_{xy}$ and exactly $4$ values of $z$ satisfy $(y,z)\in T_{yz}$. Hence terminal $A$ applies the complete $8$-outcome shift measurement projecting onto $((x+a)\bmod 8,y)\in T_{xy}$ with factor $1/2$ and broadcasts $a$ to shift both copies of $x$; terminal $B$ applies the analogous $8$-outcome shift measurement on $z$ for $T_{yz}$ and broadcasts $b'$ to shift both copies of $z$; finally $C$ projects onto $T_{xz}$. Every initial outcome pair $(a,b')$ produces $32$ equal-amplitude triples of weight $1/(16\cdot 8^3)$, yielding $5$ exact $\GHZ$ bits with total probability $64\cdot 32/(16\cdot 8^3)=1/4$.
+
+To generate the required input on $G_7(7,13)$ (hence also $G_7(7,14)$), decompose $(7,13)=(4,6)+2(1,3)+(1,1)$:
+\begin{enumerate}
+  \item On $(4,6)$, build Nilsson's $15$-tree block~\cite[Section~8.3]{Nilsson2026} (five trees per helper pair, loads $(8,8,8,8,8,8,4,4,4,6)$), leaving the three fifth trees \emph{unfused} at their common terminals; this yields $12$ exact $\GHZ$ bits plus $2$ Bell pairs per terminal pair ($\langle 4,4,4\rangle$).
+  \item Two $(1,3)\to 4$ blocks from Section~\ref{sec:restricted-ach} yield $8$ exact $\GHZ$ bits.
+  \item On $(1,1)$, the trees $(Ar,Cr,qr,Bq)$ and $(As,Bs,ps,Cp)$ yield $2$ exact $\GHZ$ bits and swapping on the remaining outer edges yields one qubit Bell triangle $\langle 2,2,2\rangle$ (with $rs$ spare).
+\end{enumerate}
+Combining $\langle 4,4,4\rangle\otimes\langle 2,2,2\rangle\cong\langle 8,8,8\rangle$ with the $12+8+2=22$ exact $\GHZ$ bits and applying the $32$-triple protocol gives $27$ exact $\GHZ$ bits with $p=1/4$ and $F=1$. Since $28$ exact bits are impossible by Theorem~\ref{thm:finite}(a) while the stabilizer maximum is $\kappa=\lfloor(21\cdot 7+14)/6\rfloor=26$ (\cite[Theorem~17]{Nilsson2026}), this settles the exact heralded whole-bit optimum at $b=7$ (extending the $4b-1$ whole-bit range $1\le b\le 6$ of~\cite[Theorem~17]{Nilsson2026} to $b=7$ in the heralded regime; deterministic $27$-bit exact distillation remains open).
+\end{proof}
+
+% ============================================================================
+\section{Exact symbolic verification and reproducibility}\label{sec:verify}
+% ============================================================================
+
+The standalone script \texttt{verify\_7site.py} accompanying this manuscript uses only the Python~3.9+ standard library (\texttt{collections}, \texttt{fractions}, \texttt{itertools}, \texttt{math.isqrt}) with zero floating-point operations, zero built-in complex numbers, and zero external dependencies, and refuses execution under \texttt{python3 -O}. All dimension-independent inequalities, limiting tensor-power steps, and analytic arguments are proved in Sections~\ref{sec:converse}--\ref{sec:finite}; the script independently checks the finite algebraic identities, combinatorial constructions, and structural examples over exact rings and number fields $\ZZ$, $\QQ$, $\QQ(\iu)$, $\QQ(\iu,\sqrt{2})$, $\QQ(\iu,\sqrt{3})$, $\QQ(\omega)$, and $\QQ[q,r,u,w]/(q^4-3,\allowbreak r^2-2,\allowbreak u^2-q^2+1,\allowbreak w^2-1-2q^2)$:
+\begin{enumerate}
+  \item \emph{Section~\ref{sec:converse} exponents, barriers, and $h=2$ identities:} Exact rational verification of the one-sided $L$-cut exponent system ($1/12\to 1/24$, $95/24$, partition-beating interval $(\frac{21}{11}b,3b)$), comparison to $111/28$, homogeneity barrier $6/(7-k)$, sample values of $\alpha(\theta)$, exact comparison-input sum identities $\sum_z v_z=\sum_z v_z a_z^2=\sum_z v_z c_z^2=\sum_z v_z\|\Phi_z\|_2^2=1$ on $32$ effective tensor contractions with asymmetric Pythagorean weights ($h=2,m=4$, with nonconstant $a_z^2,c_z^2,\|\Phi_z\|_2^2$), and exact verification of~\eqref{eq:retained-id}--\eqref{eq:three-quad} on the merged $m=8$ Bell-basis instance.
+  \item \emph{Section~\ref{sec:restricted} and~\ref{sec:aux-barriers} inventories and barriers:} Edge-load and spanning-tree connectivity verification of $(1,0)\to 3$, $(2,2)\to 7$, $(4,6)\to 15$ (plus unfused Bell pairs), and the integer Bell-basis contraction for $(1,3)\to 4$; exact $\QQ$-rank $D^2$ of the realignment of $E_\pm=(I\pm\SWAP)/2$ ($D=2,3,4$); exact two-sided projection support and primed-multiplicity counts yielding ratio $n/8$ ($n=4,8,16$); and exhaustive $128$-cut verification of the single-site entropy-drop certificate at rate~$4$.
+  \item \emph{Section~\ref{sec:obstructions} methodological obstructions:} Exact integer/rational verification of all packing and slot inequalities in Theorem~\ref{thm:obstructions}(a) at $b\in\{512,1024,2048,4096\}$ for both $K=D^2$ and the exact lower endpoint $K=\lceil 2^{23b/6}\rceil$ ($K^{12}\ge 2^{46b}$); exact $\QQ(\omega)$ verification of the $162$-choice cube-root-of-unity phase/sign averaging identity and the three-point Fourier crossing-rank-$1$ identity on $\FF_3^m$ ($m=2,3$); exact $\QQ$ verification of the Jacobi tridiagonal Gram--Schmidt and Lagrange extrapolation identity~\eqref{eq:jacobi-extrap}; and exact combinatorial verification of Theorem~\ref{thm:obstructions}(b) at $b=3$ ($h=8,D=64,n=4$, $\langle\phi,\Gamma\rangle=0$, bijective terminal lists, and marginal support weights giving $1/768$).
+  \item \emph{Section~\ref{sec:finite} non-stabilizer separations:}
+  \begin{enumerate}
+    \item[(a)] Exact algebraic verification of the three-round interactive Bell-triangle protocol: exact $\ZZ[\iu]$ verification of $(P\otimes\overline{P})|\Phi^+_2\rangle=|\Phi^+_2\rangle$ for all $P\in\{I,X,Y,Z\}$, exact matrix completeness of $A$'s $16$-outcome, $B$'s $4$-outcome, and $C$'s $2$-outcome Kraus instruments, unit norm of $|\psi\rangle$, orthogonality of $U_A^{(s)},U_B^{(s)}$, exact identity $F=\frac{3\sqrt{3}}{2}-2$, and exact integer inequality $F>598076/1000000$.
+    \item[(b)] Exact $\QQ(\iu,\sqrt{2})$ construction of $R,Q_y,P,G,Z,L$ for the $(1,2,16)$ four-cycle protocol (zero terminal communication), verifying unitarity, Hermiticity, decoupling and $(2/25)I_2$ on $\{1,5\}$, exact equality $84050\sqrt{32}\,L^*ZL = A+\sqrt{2}(C+C^{\mathsf{T}})$, Faddeev--LeVerrier characteristic polynomial $q(\lambda^2)$, and exact integer sign certification $q(20599/100000)<0$ yielding $F>0.57198$.
+    \item[(c)] Exact $\QQ(\iu,\sqrt{3})$ verification of the $b=1$ tetrahedral protocol ($K=12,p=1/3,F=1$): integer tetrahedron rotations, $12$ injective triples, unitarity of $U_y$, rank-$1$ projectors $\rho_x,\rho_x^\perp$, isometry $\sum_x\rho_x^\perp=2I_2$, and squared amplitudes $\frac{1}{48}\one[x\ne\sigma_y(z)]$ across both $p$-outcomes and all four shifts.
+    \item[(d)] Exact integer verification of the $32$-triple induced matching on $\{0,\dots,7\}^3$, all shift counts equal to $4$, the $(7,13)\to 27$ ($p=1/4$) budget, and the Behrend $3$-AP-free check on $\ZZ/255\ZZ$.
+  \end{enumerate}
+\end{enumerate}
+Executing \texttt{python3 -B verify\_7site.py} completes in roughly one second with exit code~$0$ and final output \texttt{PASS}.
+
+\paragraph{AI-assistance note.}
+AI systems were used to assist in proof exploration, symbolic verification, and manuscript auditing; the author takes full responsibility for all mathematical claims and proofs.
+
+\begingroup\small\raggedright
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\endgroup
+
+\end{document}

@@ -1,0 +1,8 @@
+[OK] Section 2: 95/24 exponents, barriers, and exact Q(i) 7-site identities
+[OK] Section 4 & barriers: trees (11/3, 15/4, 23/6), SWAP op-rank, B3 projections, B4 entropy drops
+[OK] Section 5: scalar filter packing + Q(omega) lift/Fourier + Q Jacobi + b=3 marginal 1/768
+[OK] Section 6 (interactive Bell triangle): exact F = 3*sqrt(3)/2 - 2 > 0.598076
+[OK] Section 6 (4-cycle zero-interaction): exact Q(i,sqrt(2)) cert F > 0.57198
+[OK] Section 6 (b=1 tetrahedral): exact Q(i,sqrt(3)) cert K=12, p=1/3, F=1
+[OK] Section 6 (b=7 optimal 27-bit & Behrend): exact integer cert K=2^27, p=1/4
+PASS
