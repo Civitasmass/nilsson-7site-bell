@@ -2,6 +2,10 @@
 
 Manuscript source, compiled PDF, and standalone zero-float exact symbolic verification script by Jing Qian (ORCID: 0009-0009-2961-3648).
 
+| Directory | Paper | Hexagon | Zenodo |
+|---|---|---|---|
+| `paper_7site` | Strong Converse and Non-Stabilizer Separations on the Seven-Site Crossed Bell Graph | [hexagon:2612.12374](https://hexagonmath.org/2612.12374) | [10.5281/zenodo.25797725](https://doi.org/10.5281/zenodo.25797725) |
+
 ## Main Results
 
 - **Exponential strong converse (Theorem 1):** For every trace-nonincreasing separable map on the seven-site crossed Bell graph $G_7(b,w)$ ($0 \le w \le 3b$, $\Delta = 3b - w$),
